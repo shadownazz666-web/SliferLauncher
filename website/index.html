@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Slifer — Game Launcher</title>
+    <title>Slifer — Your library. Your look.</title>
     <meta
       name="description"
-      content="Slifer — a Windows game launcher made by gamers, for gamers. Library, store, friends, one place."
+      content="Slifer is a Windows game launcher for the games you already own — unify your library, style your profile, chase seasonal cosmetics, and hang with friends. Looking for testers."
     />
-    <meta property="og:title" content="Slifer — Game Launcher" />
+    <meta property="og:title" content="Slifer — Your library. Your look." />
     <meta
       property="og:description"
-      content="Made by gamers, for gamers. Grab the Windows launcher and play."
+      content="Scan Steam, Epic, GOG, and more. Earn cosmetics by playing. Friends, overlay, free-game digests — and we’re looking for testers."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sliferlauncher.com/" />
@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=8" />
+    <link rel="stylesheet" href="/styles.css?v=9" />
   </head>
   <body>
     <div id="y2k-bg" aria-hidden="true">
@@ -39,7 +39,10 @@
 
     <header class="top glass-chip" data-reveal>
       <span class="top__mark">SLIFER</span>
-      <a class="top__link glass-text" href="#download">Download</a>
+      <nav class="top__nav" aria-label="Page">
+        <a class="top__link glass-text" href="#testers">Testers</a>
+        <a class="top__link glass-text" href="#download">Download</a>
+      </nav>
     </header>
 
     <div class="account-wrap">
@@ -237,8 +240,8 @@
           <p class="glass-kicker glass-text">✦ made by gamers · for gamers ✦</p>
           <h1 class="hero__brand chrome-type">SLIFER</h1>
           <p class="hero__pitch glass-text">
-            A little Windows launcher for your library, store, and friends — nothing corporate,
-            just something we wanted to play with.
+            Your library. Your look. A Windows launcher that sits on top of the stores you already
+            use — and lets you dress it up.
           </p>
           <div class="hero__actions">
             <a
@@ -249,7 +252,9 @@
               <span class="cta__label">Download for Windows</span>
               <span class="cta__shine" aria-hidden="true"></span>
             </a>
-            <p class="hero__aside glass-text">Got it already? Fire up the app.</p>
+            <p class="hero__aside glass-text">
+              Free account required · doesn’t replace Steam
+            </p>
           </div>
           <a class="scroll-hint glass-text" href="#vibes" data-reveal>
             <span>scroll</span>
@@ -261,26 +266,79 @@
       <section class="band" id="vibes">
         <div class="band__inner">
           <article class="glass-panel" data-reveal data-parallax="0.08">
-            <h2 class="glass-heading chrome-type">Your games. One pad.</h2>
+            <h2 class="glass-heading chrome-type">One pad for nights in.</h2>
             <p class="glass-text">
-              Scan what you’ve already got, launch from one place, hang with friends — built for
-              nights in, not boardrooms.
+              Scan Steam, Epic, GOG, Ubisoft, EA, Xbox, and more — launch from one shelf, then make
+              the shell feel like yours.
             </p>
           </article>
 
-          <div class="glass-row">
+          <div class="glass-row glass-row--4">
             <article class="glass-panel glass-panel--sm" data-reveal data-parallax="0.1">
               <h3 class="glass-heading chrome-type">Library</h3>
-              <p class="glass-text">Your titles, ready when you are.</p>
+              <p class="glass-text">
+                Multi-store scan, playtime, achievements, and a shelf that stays out of the way.
+              </p>
             </article>
             <article class="glass-panel glass-panel--sm" data-reveal data-parallax="0.12">
-              <h3 class="glass-heading chrome-type">Store</h3>
-              <p class="glass-text">Indie drops from people who ship games.</p>
+              <h3 class="glass-heading chrome-type">Style it</h3>
+              <p class="glass-text">
+                Fonts, name effects, frames, and atmospheres — earned with Slifer Coins from play.
+              </p>
             </article>
             <article class="glass-panel glass-panel--sm" data-reveal data-parallax="0.14">
               <h3 class="glass-heading chrome-type">Friends</h3>
-              <p class="glass-text">See who’s on, chat, keep it simple.</p>
+              <p class="glass-text">
+                Presence, chat, groups, and an in-game overlay so you don’t alt-tab forever.
+              </p>
             </article>
+            <article class="glass-panel glass-panel--sm" data-reveal data-parallax="0.16">
+              <h3 class="glass-heading chrome-type">Free games</h3>
+              <p class="glass-text">
+                Epic, Steam, and GOG giveaways in one digest — a weekly reason to open Slifer.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="season">
+        <div class="band__inner">
+          <article class="glass-panel" data-reveal data-parallax="0.08">
+            <h2 class="glass-heading chrome-type">Season Assault</h2>
+            <p class="glass-text">
+              Timed events with quests and exclusive cosmetics — Christmas Assault runs through
+              December. Claimed looks stay yours year-round; season gear locks when the window
+              closes.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="band" id="testers">
+        <div class="band__inner glass-panel" data-reveal data-parallax="0.07">
+          <h2 class="glass-heading chrome-type">Looking for testers.</h2>
+          <p class="glass-text">
+            Slifer is built in public and still early. We want people who’ll actually install it,
+            break library scan / cosmetics / friends / seasons, and say what feels off.
+          </p>
+          <ol class="tester-steps glass-text">
+            <li>Download the Windows setup and create a free Slifer account.</li>
+            <li>Scan your library, try a theme or badge, launch a game, poke Friends.</li>
+            <li>
+              Drop feedback in the launcher’s <strong>Community</strong> topics — bugs, ideas, and
+              “this confused me” notes all count.
+            </li>
+          </ol>
+          <div class="tester-actions">
+            <a
+              class="cta cta-glow"
+              href="https://github.com/shadownazz666-web/SliferLauncher/releases/latest/download/SliferLauncher_Setup.exe"
+            >
+              <span class="cta__label">Become a tester</span>
+              <span class="cta__shine" aria-hidden="true"></span>
+            </a>
+            <p class="glass-text tester-aside">No NDAs. Just honest takes.</p>
           </div>
         </div>
       </section>
@@ -288,7 +346,9 @@
       <section class="band band--end" id="get">
         <div class="band__inner glass-panel glass-panel--cta" data-reveal data-parallax="0.06">
           <h2 class="glass-heading chrome-type">Ready when you are.</h2>
-          <p class="glass-text">Windows setup. Free. No corp nonsense.</p>
+          <p class="glass-text">
+            Windows setup. Free account. Auto-updates. Built for nights in — not boardrooms.
+          </p>
           <a
             class="cta cta-glow"
             href="https://github.com/shadownazz666-web/SliferLauncher/releases/latest/download/SliferLauncher_Setup.exe"
@@ -301,7 +361,7 @@
     </main>
 
     <footer class="foot glass-text">
-      <span>© <span id="year"></span> Slifer · made by gamers, for gamers</span>
+      <span>© <span id="year"></span> Slifer · made by gamers, for gamers · looking for testers</span>
     </footer>
 
     <script src="/y2k-bg.js?v=5"></script>

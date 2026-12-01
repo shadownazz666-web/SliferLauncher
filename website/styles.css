@@ -222,6 +222,12 @@ body {
   text-shadow: 0 0 16px rgba(160, 220, 255, 0.55);
 }
 
+.top__nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .top__link {
   font-family: var(--font-display);
   font-size: 0.68rem;
@@ -1024,6 +1030,44 @@ body.auth-open {
   .glass-row {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .glass-row--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .glass-row--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tester-steps {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  line-height: 1.45;
+}
+
+.tester-steps strong {
+  color: var(--ivory, #f4f0e8);
+  font-weight: 600;
+}
+
+.tester-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.tester-aside {
+  margin: 0;
+  opacity: 0.78;
+  font-size: 0.95rem;
 }
 
 .foot {
@@ -1059,6 +1103,10 @@ body.auth-open {
 
 .js-ready .glass-row [data-reveal]:nth-child(3) {
   transition-delay: 0.16s;
+}
+
+.js-ready .glass-row [data-reveal]:nth-child(4) {
+  transition-delay: 0.24s;
 }
 
 @media (prefers-reduced-motion: reduce) {
