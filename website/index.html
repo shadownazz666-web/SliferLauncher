@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=9" />
+    <link rel="stylesheet" href="/styles.css?v=19" />
   </head>
   <body>
     <div id="y2k-bg" aria-hidden="true">
@@ -302,14 +302,417 @@
         </div>
       </section>
 
+      <section class="band" id="taste">
+        <div class="band__inner">
+          <header class="taste-intro" data-reveal>
+            <h2 class="glass-heading" id="taste-title">A taste of the pad.</h2>
+            <p class="glass-text">
+              Same chrome as today’s launcher — Library, Profile, Friends.
+              Click the header like you would in-app.
+            </p>
+          </header>
+
+          <div
+            class="pad"
+            id="pad"
+            data-view="library"
+            data-reveal
+            data-parallax="0.04"
+            role="region"
+            aria-label="Slifer launcher preview"
+          >
+            <div class="pad__bg" aria-hidden="true">
+              <div class="pad__sheen"></div>
+              <div class="pad__blob pad__blob--crimson"></div>
+              <div class="pad__blob pad__blob--gold"></div>
+              <div class="pad__blob pad__blob--soft"></div>
+            </div>
+
+            <header class="pad__header">
+              <nav class="pad__nav" aria-label="Primary">
+                <button type="button" class="pad__mark" data-view="library" aria-label="Slifer home">
+                  <img src="/assets/slifer-logo.png" alt="" width="32" height="32" />
+                </button>
+                <button type="button" class="pad__nav-link" data-view="library" disabled>Games Store</button>
+                <button type="button" class="pad__nav-link" data-view="library" disabled>Slifer Store</button>
+                <button type="button" class="pad__nav-link is-active" data-view="library" data-nav="library">Library</button>
+              </nav>
+              <div class="pad__actions">
+                <button type="button" class="pad__icon" disabled aria-label="Emulator Mode" title="Emulator Mode">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+                </button>
+                <button type="button" class="pad__icon" disabled aria-label="Updates">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </button>
+                <button type="button" class="pad__icon" data-view="friends" data-nav="friends" aria-label="Friends">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <button type="button" class="pad__profile" data-view="style" data-nav="style" aria-label="Open profile">
+                  <span class="pad__avatar" aria-hidden="true"></span>
+                  <span class="pad__who">
+                    <span class="pad__name" id="taste-name">Player</span>
+                    <span class="pad__chev" aria-hidden="true"></span>
+                  </span>
+                </button>
+                <div class="pad__win" aria-hidden="true">
+                  <span class="pad__win-btn" title="Minimize">
+                    <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </span>
+                  <span class="pad__win-btn" title="Maximize">
+                    <svg viewBox="0 0 12 12" width="12" height="12"><rect x="2.6" y="2.6" width="6.8" height="6.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </span>
+                  <span class="pad__win-btn pad__win-btn--close" title="Close">
+                    <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </span>
+                </div>
+              </div>
+            </header>
+
+            <!-- LIBRARY -->
+            <div class="pad__body" data-panel="library">
+              <aside class="pad__list">
+                <div class="pad__list-top">
+                  <label class="pad__search">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+                    <input type="search" placeholder="Search by name" disabled />
+                  </label>
+                  <div class="pad__tabs">
+                    <button type="button" class="is-on" disabled>Games</button>
+                    <button type="button" disabled>Utility</button>
+                  </div>
+                </div>
+                <div class="pad__groups">
+                  <div class="pad__group">
+                    <button type="button" class="pad__group-h" disabled>
+                      <span class="pad__chev-d"></span> STEAM
+                    </button>
+                    <ul class="pad__rows">
+                      <li>7 Days to Die</li>
+                      <li>Borderless Gaming</li>
+                      <li>Halo: MCC</li>
+                      <li>Killing Floor 3</li>
+                      <li class="is-hot">Overwatch®</li>
+                      <li>Phasmophobia</li>
+                      <li>Quake Champions</li>
+                      <li>Raft</li>
+                      <li>Six Days in Fallujah</li>
+                    </ul>
+                  </div>
+                  <div class="pad__group">
+                    <button type="button" class="pad__group-h is-closed" disabled>
+                      <span class="pad__chev-d"></span> ROCKSTAR GAMES
+                    </button>
+                  </div>
+                  <div class="pad__group">
+                    <button type="button" class="pad__group-h is-closed" disabled>
+                      <span class="pad__chev-d"></span> ROBLOX
+                    </button>
+                  </div>
+                  <div class="pad__group">
+                    <button type="button" class="pad__group-h is-closed" disabled>
+                      <span class="pad__chev-d"></span> SLIFER STORE
+                    </button>
+                  </div>
+                </div>
+                <div class="pad__list-foot">
+                  <button type="button" class="pad__scan" disabled>Scan</button>
+                  <button type="button" class="pad__add" disabled><span>+</span> Add a Game</button>
+                </div>
+              </aside>
+
+              <main class="pad__main">
+                <div class="pad__filters" role="group" aria-label="Library filters">
+                  <button type="button" class="pad__chip is-on" data-chip>All</button>
+                  <button type="button" class="pad__chip" data-chip>Favorites</button>
+                  <button type="button" class="pad__chip" data-chip>Hidden</button>
+                  <span class="pad__sep" aria-hidden="true"></span>
+                  <button type="button" class="pad__chip" data-chip>A–Z</button>
+                  <button type="button" class="pad__chip" data-chip>Last played</button>
+                  <button type="button" class="pad__chip" data-chip>Playtime</button>
+                  <button type="button" class="pad__chip" data-chip>Date added</button>
+                  <button type="button" class="pad__chip" data-chip>Custom</button>
+                </div>
+
+                <section class="pad__recent">
+                  <div class="pad__sec-h">
+                    <h3>Recent Games</h3>
+                    <div class="pad__scroll-btns">
+                      <button type="button" class="pad__scroll-btn" data-scroll="-1" aria-label="Scroll left">‹</button>
+                      <button type="button" class="pad__scroll-btn" data-scroll="1" aria-label="Scroll right">›</button>
+                    </div>
+                  </div>
+                  <div class="pad__recent-row" id="pad-recent">
+                    <article class="pad__featured">
+                      <p class="pad__bucket">Today</p>
+                      <div class="pad__featured-card">
+                        <div class="pad__featured-art">
+                          <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2357570/header.jpg" alt="Overwatch®" width="460" height="215" loading="lazy" />
+                        </div>
+                        <div class="pad__featured-meta">
+                          <button type="button" class="pad__play" aria-label="Play">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            Play
+                          </button>
+                          <div>
+                            <p class="pad__gname">Overwatch®</p>
+                            <p class="pad__meta-label">Time played</p>
+                            <p class="pad__meta-line">Last played: Today</p>
+                            <p class="pad__meta-sub">Total: 2 hrs</p>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                    <article class="pad__tile">
+                      <p class="pad__bucket">Today</p>
+                      <button type="button" class="pad__poster">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/library_600x900.jpg" alt="Palworld" loading="lazy" />
+                      </button>
+                    </article>
+                    <article class="pad__tile">
+                      <p class="pad__bucket">Yesterday</p>
+                      <button type="button" class="pad__poster">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/739630/library_600x900.jpg" alt="Phasmophobia" loading="lazy" />
+                      </button>
+                    </article>
+                    <article class="pad__tile">
+                      <p class="pad__bucket">This week</p>
+                      <button type="button" class="pad__poster">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/648800/library_600x900.jpg" alt="Raft" loading="lazy" />
+                      </button>
+                    </article>
+                    <article class="pad__tile">
+                      <p class="pad__bucket">This week</p>
+                      <button type="button" class="pad__poster">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1237970/library_600x900.jpg" alt="Titanfall 2" loading="lazy" />
+                      </button>
+                    </article>
+                  </div>
+                </section>
+
+                <section class="pad__all">
+                  <div class="pad__sec-h">
+                    <h3>All Games <span>(9)</span></h3>
+                    <label class="pad__sort">
+                      Sort by
+                      <select disabled>
+                        <option>Alphabetical</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="pad__grid">
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/251570/library_600x900.jpg" alt="7 Days to Die" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/library_600x900.jpg" alt="Palworld" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg" alt="Grand Theft Auto V" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/976730/library_600x900.jpg" alt="Halo: The Master Chief Collection" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1237970/library_600x900.jpg" alt="Titanfall 2" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2357570/library_600x900.jpg" alt="Overwatch®" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/739630/library_600x900.jpg" alt="Phasmophobia" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/648800/library_600x900.jpg" alt="Raft" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1549250/library_600x900.jpg" alt="Six Days in Fallujah" loading="lazy" /></button>
+                  </div>
+                </section>
+              </main>
+            </div>
+
+            <!-- PROFILE (default cosmetics) -->
+            <div class="pad__body pad__body--solo pad__body--profile" data-panel="style" hidden>
+              <div class="pp">
+                <section class="pp__hero">
+                  <div class="pp__banner" aria-hidden="true"></div>
+                  <div class="pp__hero-row">
+                    <div class="pp__av-wrap">
+                      <div class="pp__av" style="--status:#84cc16">
+                        <span class="pp__av-core" aria-hidden="true">P</span>
+                      </div>
+                    </div>
+                    <div class="pp__identity">
+                      <button type="button" class="pp__edit" disabled>Edit profile</button>
+                      <h3 class="pp__name" id="taste-persona">Player</h3>
+                      <p class="pp__meta">
+                        @Player
+                        <span aria-hidden="true">•</span>
+                        <span class="pp__online">Online</span>
+                      </p>
+                      <p class="pp__bio">No information given.</p>
+                    </div>
+                    <div class="pp__level">
+                      <div class="pp__level-txt">
+                        <p>LEVEL</p>
+                        <p class="pp__level-n">1</p>
+                      </div>
+                      <div class="pp__badge" title="Welcome!">
+                        <img src="/assets/taste/welcome.png" alt="Welcome!" width="64" height="64" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pp__xp">
+                    <div class="pp__xp-bar"><span style="width:0%"></span></div>
+                    <p class="pp__xp-label">0 / 100 XP</p>
+                  </div>
+                </section>
+
+                <div class="pp__body">
+                  <div class="pp__col">
+                    <section class="pp__box">
+                      <h4>Recent Activity</h4>
+                      <ul class="pp__activity">
+                        <li>
+                          <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2357570/library_600x900.jpg" alt="" />
+                          <span>
+                            <strong>Played Overwatch®</strong>
+                            <small>42 min · Today</small>
+                          </span>
+                        </li>
+                        <li>
+                          <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/library_600x900.jpg" alt="" />
+                          <span>
+                            <strong>Played Palworld</strong>
+                            <small>18 min · Today</small>
+                          </span>
+                        </li>
+                        <li>
+                          <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/356130/header.jpg" alt="" />
+                          <span>
+                            <strong>Launched Quake Champions</strong>
+                            <small>Yesterday</small>
+                          </span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section class="pp__box">
+                      <h4>Game Collector</h4>
+                      <div class="pp__showcase">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2357570/library_600x900.jpg" alt="Overwatch®" />
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/library_600x900.jpg" alt="Palworld" />
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/648800/library_600x900.jpg" alt="Raft" />
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/739630/library_600x900.jpg" alt="Phasmophobia" />
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg" alt="GTA V" />
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/976730/library_600x900.jpg" alt="Halo MCC" />
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/251570/library_600x900.jpg" alt="7 Days to Die" />
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1237970/library_600x900.jpg" alt="Titanfall 2" />
+                      </div>
+                      <p class="pp__muted">9 games owned · 14 hours on record</p>
+                    </section>
+                  </div>
+                  <aside class="pp__side">
+                    <section class="pp__box">
+                      <p class="pp__stat">9 games collected</p>
+                      <p class="pp__muted">0 favorites · 14 hours logged</p>
+                    </section>
+                    <section class="pp__box">
+                      <h4>Friends</h4>
+                      <div class="pp__friends">
+                        <span class="pp__friend" title="Rook">R</span>
+                        <span class="pp__friend" title="Mika">M</span>
+                        <span class="pp__friend" title="Dex">D</span>
+                      </div>
+                      <button type="button" class="pp__link" disabled>View friends</button>
+                    </section>
+                    <section class="pp__box">
+                      <h4>Badges</h4>
+                      <div class="pp__badges">
+                        <img src="/assets/taste/welcome.png" alt="Welcome!" title="Welcome!" />
+                      </div>
+                      <p class="pp__muted">Welcome! is yours from day one.</p>
+                      <button type="button" class="pp__link" disabled>Open badges</button>
+                    </section>
+                    <section class="pp__box">
+                      <h4>Inventory</h4>
+                      <p class="pp__muted">Unlock Store cosmetics — fonts, borders, and background themes show up here.</p>
+                      <button type="button" class="pp__link" disabled>Open inventory</button>
+                    </section>
+                  </aside>
+                </div>
+              </div>
+            </div>
+
+            <!-- FRIENDS -->
+            <div class="pad__body pad__body--friends" data-panel="friends" hidden>
+              <aside class="pad__friends-side">
+                <div class="pad__friends-self">
+                  <span class="pad__avatar"></span>
+                  <div>
+                    <p class="pad__fname" id="taste-friends-me">Player</p>
+                    <p class="pad__fstatus"><span class="pad__dot is-on"></span> Online</p>
+                  </div>
+                </div>
+                <div class="pad__add-friend">
+                  <input type="text" placeholder="Add by username" disabled />
+                  <button type="button" disabled aria-label="Add">+</button>
+                </div>
+                <div class="pad__friend-sec">
+                  <p class="pad__sec-label">In-game</p>
+                  <button type="button" class="pad__friend is-sel" data-friend="rook">
+                    <span class="pad__fav">R</span>
+                    <span>
+                      <span class="pad__fname">Rook</span>
+                      <span class="pad__fstatus is-game"><span class="pad__dot is-game"></span> Playing Overwatch®</span>
+                    </span>
+                  </button>
+                </div>
+                <div class="pad__friend-sec">
+                  <p class="pad__sec-label">Online</p>
+                  <button type="button" class="pad__friend" data-friend="mika">
+                    <span class="pad__fav">M</span>
+                    <span>
+                      <span class="pad__fname">Mika</span>
+                      <span class="pad__fstatus"><span class="pad__dot is-on"></span> Online</span>
+                    </span>
+                  </button>
+                </div>
+                <div class="pad__friend-sec">
+                  <p class="pad__sec-label">Offline</p>
+                  <button type="button" class="pad__friend" data-friend="dex">
+                    <span class="pad__fav">D</span>
+                    <span>
+                      <span class="pad__fname">Dex</span>
+                      <span class="pad__fstatus"><span class="pad__dot is-off"></span> Offline</span>
+                    </span>
+                  </button>
+                </div>
+              </aside>
+              <section class="pad__chat">
+                <header class="pad__chat-h">
+                  <span class="pad__fav">R</span>
+                  <div>
+                    <p class="pad__fname">Rook</p>
+                    <p class="pad__fstatus is-game">In-game · Overwatch®</p>
+                  </div>
+                </header>
+                <div class="pad__chat-log">
+                  <p class="pad__bubble them">queue up?</p>
+                  <p class="pad__bubble me">one sec — wrapping a match</p>
+                  <p class="pad__bubble them">bet</p>
+                </div>
+                <form class="pad__chat-compose" onsubmit="return false">
+                  <input type="text" placeholder="Message Rook" disabled />
+                  <button type="button" disabled>Send</button>
+                </form>
+              </section>
+            </div>
+          </div>
+
+          <div class="taste-cta">
+            <a
+              class="cta cta-glow"
+              href="https://github.com/shadownazz666-web/SliferLauncher/releases/latest/download/SliferLauncher_Setup.exe"
+            >
+              <span class="cta__label">Download for Windows</span>
+              <span class="cta__shine" aria-hidden="true"></span>
+            </a>
+            <a class="taste-link glass-text" href="#testers">Become a tester</a>
+          </div>
+          <p class="glass-text taste-note">Demo only — the real pad has your library, coins, and overlay.</p>
+        </div>
+      </section>
+
       <section class="band" id="season">
         <div class="band__inner">
           <article class="glass-panel" data-reveal data-parallax="0.08">
             <h2 class="glass-heading chrome-type">Season Assault</h2>
             <p class="glass-text">
-              Timed events with quests and exclusive cosmetics — Christmas Assault runs through
-              December. Claimed looks stay yours year-round; season gear locks when the window
-              closes.
+              Christmas Assault runs through December. Claimed looks stay yours year-round; season
+              gear locks when the window closes.
             </p>
           </article>
         </div>
@@ -353,5 +756,6 @@
     <script src="/auth.js?v=9"></script>
     <script src="/account.js?v=9"></script>
     <script src="/site.js?v=5"></script>
+    <script src="/taste.js?v=4" defer></script>
   </body>
 </html>
