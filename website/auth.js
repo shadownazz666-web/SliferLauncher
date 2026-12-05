@@ -137,6 +137,7 @@
         canReviewApps: Boolean(caps.canReviewApps),
         canManageStaff: Boolean(caps.canManageStaff),
         canUploadGames: Boolean(caps.canUploadGames),
+        canUnlockAccounts: Boolean(caps.canUnlockAccounts),
       };
     } catch {
       // older API — derive from role
@@ -145,6 +146,7 @@
       next.canManageStaff = role === "owner";
       next.canUploadGames =
         role === "owner" || role === "admin" || role === "dev";
+      next.canUnlockAccounts = role === "owner" || role === "admin";
     }
     saveSession(token, next);
     return next;

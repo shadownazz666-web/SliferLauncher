@@ -257,12 +257,48 @@
           </form>
           <div class="member-list" id="members-list"></div>
         </section>
+
+        <section class="desk__section" id="unlock-section" hidden>
+          <div class="desk__section-head">
+            <h2 class="desk__section-title chrome-type">Account recovery</h2>
+          </div>
+          <form class="role-grant glass-panel glass-panel--sm" id="unlock-form">
+            <p class="desk__hint glass-text">
+              For locked-out players: clear 2FA and/or set a temporary password (they must change it on next login).
+            </p>
+            <div class="role-grant__row">
+              <label class="auth-field role-grant__lookup">
+                <span>Username</span>
+                <input name="username" type="text" required minlength="2" maxlength="32" autocomplete="username" />
+              </label>
+              <button type="button" class="cta cta-glow role-grant__find" id="unlock-lookup">
+                <span class="cta__label">Find</span>
+                <span class="cta__shine" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="role-grant__result" id="unlock-result" hidden></div>
+            <label class="auth-field" style="margin-top: 0.75rem">
+              <span>Temporary password</span>
+              <input name="tempPassword" type="text" minlength="6" maxlength="128" autocomplete="off" placeholder="Optional — min 6 chars" />
+            </label>
+            <label class="auth-field" style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem">
+              <input name="clear2fa" type="checkbox" checked />
+              <span>Also clear 2FA on this account</span>
+            </label>
+            <div class="role-grant__row" style="margin-top:0.75rem;gap:0.5rem;flex-wrap:wrap">
+              <button type="button" class="pill-btn" id="unlock-clear-2fa">Clear 2FA only</button>
+              <button type="button" class="pill-btn pill-btn--ok" id="unlock-set-temp">Set temp password</button>
+            </div>
+            <p class="auth-error" id="unlock-error" hidden></p>
+            <p class="auth-ok" id="unlock-ok" hidden></p>
+          </form>
+        </section>
       </div>
     </main>
 
     <script src="/y2k-bg.js?v=5"></script>
-    <script src="/auth.js?v=9"></script>
-    <script src="/account.js?v=9"></script>
-    <script src="/staff.js?v=1"></script>
+    <script src="/auth.js?v=10"></script>
+    <script src="/account.js?v=10"></script>
+    <script src="/staff.js?v=2"></script>
   </body>
 </html>

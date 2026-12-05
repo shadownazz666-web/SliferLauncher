@@ -8,17 +8,26 @@
   const appsList = document.getElementById("apps-list");
   const appsHint = document.getElementById("apps-hint");
   const rolesSection = document.getElementById("roles-section");
+  const unlockSection = document.getElementById("unlock-section");
   const membersList = document.getElementById("members-list");
   const roleForm = document.getElementById("role-form");
   const roleResult = document.getElementById("role-result");
   const roleError = document.getElementById("role-error");
   const roleOk = document.getElementById("role-ok");
   const lookupBtn = document.getElementById("role-lookup");
+  const unlockForm = document.getElementById("unlock-form");
+  const unlockResult = document.getElementById("unlock-result");
+  const unlockError = document.getElementById("unlock-error");
+  const unlockOk = document.getElementById("unlock-ok");
+  const unlockLookupBtn = document.getElementById("unlock-lookup");
+  const unlockClear2faBtn = document.getElementById("unlock-clear-2fa");
+  const unlockSetTempBtn = document.getElementById("unlock-set-temp");
   const signinBtn = document.getElementById("staff-signin");
   const pills = document.querySelectorAll(".filter-pill");
 
   let filterStatus = "pending";
   let lookupUser = null;
+  let unlockUser = null;
 
   function escapeHtml(s) {
     return String(s)
@@ -358,9 +367,60 @@
     if (rolesSection) {
       rolesSection.hidden = !user.canManageStaff;
     }
+    if (unlockSection) {
+      unlockSection.hidden = !user.canUnlockAccounts;
+    }
 
     await loadApps();
     if (user.canManageStaff) await loadMembers();
+  }
+
+  function renderUnlock(user) {
+    if (!unlockResult) return;
+    if (!user) {
+      unlockResult.hidden = true;
+      unlockResult.innerHTML = "";
+      return;
+    }
+    unlockResult.hidden = false;
+    unlockResult.innerHTML = `
+      <div class="lookup-card">
+        ${avatarHtml(user)}
+        <div class="lookup-card__meta">
+          <strong>${escapeHtml(user.displayName)}</strong>
+          <span class="glass-text">@${escapeHtml(user.username || "—")} · ${escapeHtml(
+            A.roleLabel(user.role),
+          )}</span>
+          <span class="glass-text">2FA: ${user.totpEnabled ? "on" : "off"}${
+            user.mustChangePassword ? " · must change password" : ""
+          }</span>
+        </div>
+      </div>
+    `;
+  }
+
+  async function doUnlockLookup() {
+    const session = A.loadSession();
+    if (!session?.token || !unlockForm) return;
+    showMsg(unlockError, "");
+    showMsg(unlockOk, "");
+    const username = String(new FormData(unlockForm).get("username") || "").trim();
+    if (username.length < 2) {
+      showMsg(unlockError, "Enter a username");
+      return;
+    }
+    try {
+      const data = await A.apiFetch(
+        `/staff/users/lookup?username=${encodeURIComponent(username)}`,
+        { token: session.token },
+      );
+      unlockUser = data?.user || null;
+      renderUnlock(unlockUser);
+    } catch (err) {
+      unlockUser = null;
+      renderUnlock(null);
+      showMsg(unlockError, err?.message || "User not found");
+    }
   }
 
   pills.forEach((pill) => {
@@ -384,6 +444,84 @@
   roleForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     doLookup();
+  });
+
+  unlockLookupBtn?.addEventListener("click", (e) => {
+    e.preventDefault();
+    doUnlockLookup();
+  });
+
+  unlockForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    doUnlockLookup();
+  });
+
+  unlockClear2faBtn?.addEventListener("click", async () => {
+    const session = A.loadSession();
+    const username =
+      unlockUser?.username ||
+      String(new FormData(unlockForm).get("username") || "").trim();
+    if (!session?.token || !username) {
+      showMsg(unlockError, "Look up a user first");
+      return;
+    }
+    if (!window.confirm(`Clear 2FA for @${username}?`)) return;
+    showMsg(unlockError, "");
+    showMsg(unlockOk, "");
+    try {
+      await A.apiFetch("/staff/users/clear-2fa", {
+        method: "POST",
+        token: session.token,
+        body: { username },
+      });
+      showMsg(unlockOk, `Cleared 2FA for @${username}`);
+      await doUnlockLookup();
+    } catch (err) {
+      showMsg(unlockError, err?.message || "Clear 2FA failed");
+    }
+  });
+
+  unlockSetTempBtn?.addEventListener("click", async () => {
+    const session = A.loadSession();
+    if (!session?.token || !unlockForm) return;
+    const fd = new FormData(unlockForm);
+    const username =
+      unlockUser?.username || String(fd.get("username") || "").trim();
+    const password = String(fd.get("tempPassword") || "").trim();
+    const clear2fa = Boolean(fd.get("clear2fa"));
+    if (!username) {
+      showMsg(unlockError, "Look up a user first");
+      return;
+    }
+    if (password.length < 6) {
+      showMsg(unlockError, "Temp password must be at least 6 characters");
+      return;
+    }
+    if (
+      !window.confirm(
+        `Set a temporary password for @${username}?${
+          clear2fa ? "\n2FA will also be cleared." : ""
+        }`,
+      )
+    ) {
+      return;
+    }
+    showMsg(unlockError, "");
+    showMsg(unlockOk, "");
+    try {
+      await A.apiFetch("/staff/users/set-temp-password", {
+        method: "POST",
+        token: session.token,
+        body: { username, password, clear2fa },
+      });
+      showMsg(
+        unlockOk,
+        `Temp password set for @${username}. They must change it after sign-in.`,
+      );
+      await doUnlockLookup();
+    } catch (err) {
+      showMsg(unlockError, err?.message || "Set password failed");
+    }
   });
 
   window.addEventListener("slifer:session", () => {

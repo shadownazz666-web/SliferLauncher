@@ -30,8 +30,72 @@
   const forgotError = document.getElementById("forgot-error");
   const forgotOk = document.getElementById("forgot-ok");
   const tabs = document.querySelectorAll("[data-auth-tab]");
+  let pending2faToken = null;
+  let twoFaEl = null;
+  let twoFaForm = null;
+  let twoFaError = null;
 
   if (!accountBtn || !overlay) return;
+
+  function ensureTwoFaPanel() {
+    if (twoFaEl) return twoFaEl;
+    const modal = overlay.querySelector(".auth-modal");
+    if (!modal) return null;
+    twoFaEl = document.createElement("div");
+    twoFaEl.id = "auth-2fa";
+    twoFaEl.hidden = true;
+    twoFaEl.innerHTML = `
+      <h2 class="auth-modal__title chrome-type">Two-factor code</h2>
+      <p class="auth-modal__hint glass-text">Enter the code from your authenticator app, or a recovery code.</p>
+      <form class="auth-form" id="auth-2fa-form" autocomplete="one-time-code">
+        <label class="auth-field">
+          <span>Authenticator code</span>
+          <input name="code" type="text" required minlength="4" maxlength="24" autocomplete="one-time-code" inputmode="numeric" />
+        </label>
+        <p class="auth-error" id="twofa-error" hidden></p>
+        <button type="submit" class="cta cta-glow auth-submit">
+          <span class="cta__label">Verify</span>
+          <span class="cta__shine" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="auth-text-link" id="twofa-back">Back to sign in</button>
+      </form>
+    `;
+    modal.appendChild(twoFaEl);
+    twoFaForm = twoFaEl.querySelector("#auth-2fa-form");
+    twoFaError = twoFaEl.querySelector("#twofa-error");
+    twoFaEl.querySelector("#twofa-back")?.addEventListener("click", () => {
+      pending2faToken = null;
+      openOverlay("gate");
+    });
+    twoFaForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showError(twoFaError, "");
+      if (!pending2faToken) {
+        showError(twoFaError, "Sign in again to continue");
+        return;
+      }
+      const fd = new FormData(twoFaForm);
+      const code = String(fd.get("code") || "").trim();
+      const submit = twoFaForm.querySelector('button[type="submit"]');
+      if (submit) submit.disabled = true;
+      try {
+        const data = await A.apiFetch("/auth/login-2fa", {
+          method: "POST",
+          body: { pendingToken: pending2faToken, code },
+        });
+        pending2faToken = null;
+        await A.enrichSession(data.token, data.user);
+        refreshAccountChrome();
+        closeOverlay();
+        window.dispatchEvent(new CustomEvent("slifer:session", { detail: A.loadSession() }));
+      } catch (err) {
+        showError(twoFaError, err instanceof Error ? err.message : String(err));
+      } finally {
+        if (submit) submit.disabled = false;
+      }
+    });
+    return twoFaEl;
+  }
 
   function showError(el, message) {
     if (!el) return;
@@ -145,9 +209,11 @@
   }
 
   function showOverlayPanel(panel) {
+    ensureTwoFaPanel();
     if (gateEl) gateEl.hidden = panel !== "gate";
     if (passwordEl) passwordEl.hidden = panel !== "password";
     if (forgotEl) forgotEl.hidden = panel !== "forgot";
+    if (twoFaEl) twoFaEl.hidden = panel !== "2fa";
   }
 
   function openOverlay(panel) {
@@ -289,6 +355,18 @@
             method: "POST",
             body: { username: identifier, password },
           });
+      if (data?.requires2fa && data?.pendingToken) {
+        pending2faToken = data.pendingToken;
+        ensureTwoFaPanel();
+        twoFaForm?.reset();
+        showError(twoFaError, "");
+        showOverlayPanel("2fa");
+        twoFaForm?.querySelector("input")?.focus?.();
+        return;
+      }
+      if (!data?.token || !data?.user) {
+        throw new Error("Sign in failed");
+      }
       await A.enrichSession(data.token, data.user);
       refreshAccountChrome();
       closeOverlay();
