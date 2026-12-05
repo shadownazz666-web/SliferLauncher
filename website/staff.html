@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=9" />
+    <link rel="stylesheet" href="/styles.css?v=10" />
   </head>
   <body class="page-desk">
     <div id="y2k-bg" aria-hidden="true">
@@ -362,7 +362,7 @@
               <div>
                 <h2 class="desk__section-title chrome-type">Account recovery</h2>
                 <p class="desk__hint glass-text">
-                  Clear 2FA and/or set a temporary password. Players must change it on next login.
+                  Clear 2FA, set a temporary password, or permanently nuke an account.
                 </p>
               </div>
             </div>
@@ -397,6 +397,15 @@
                 <button type="button" class="pill-btn" id="unlock-clear-2fa">Clear 2FA only</button>
                 <button type="button" class="pill-btn pill-btn--ok" id="unlock-set-temp">Set temp password</button>
               </div>
+              <div class="desk-nuke" id="unlock-nuke-zone" hidden>
+                <h3 class="desk-tool-card__title desk-nuke__title">Danger zone</h3>
+                <p class="desk__hint glass-text">
+                  Permanently delete this account and related social data. This cannot be undone.
+                </p>
+                <button type="button" class="pill-btn pill-btn--danger" id="unlock-nuke">
+                  Nuke account
+                </button>
+              </div>
               <p class="auth-error" id="unlock-error" hidden></p>
               <p class="auth-ok" id="unlock-ok" hidden></p>
             </form>
@@ -408,6 +417,6 @@
     <script src="/y2k-bg.js?v=5"></script>
     <script src="/auth.js?v=10"></script>
     <script src="/account.js?v=10"></script>
-    <script src="/staff.js?v=3"></script>
+    <script src="/staff.js?v=4"></script>
   </body>
 </html>

@@ -22,6 +22,8 @@
   const unlockLookupBtn = document.getElementById("unlock-lookup");
   const unlockClear2faBtn = document.getElementById("unlock-clear-2fa");
   const unlockSetTempBtn = document.getElementById("unlock-set-temp");
+  const unlockNukeBtn = document.getElementById("unlock-nuke");
+  const unlockNukeZone = document.getElementById("unlock-nuke-zone");
   const signinBtn = document.getElementById("staff-signin");
   const pills = document.querySelectorAll(".filter-pill");
   const railBtns = document.querySelectorAll("[data-desk-panel]");
@@ -480,9 +482,14 @@
     if (!user) {
       unlockResult.hidden = true;
       unlockResult.innerHTML = "";
+      if (unlockNukeZone) unlockNukeZone.hidden = true;
       return;
     }
     unlockResult.hidden = false;
+    if (unlockNukeZone) {
+      const canNuke = user.role !== "owner";
+      unlockNukeZone.hidden = !canNuke;
+    }
     unlockResult.innerHTML = `
       <div class="lookup-card">
         ${avatarHtml(user)}
@@ -629,6 +636,52 @@
       await doUnlockLookup();
     } catch (err) {
       showMsg(unlockError, err?.message || "Set password failed");
+    }
+  });
+
+  unlockNukeBtn?.addEventListener("click", async () => {
+    const session = A.loadSession();
+    const username =
+      unlockUser?.username ||
+      String(new FormData(unlockForm).get("username") || "").trim();
+    if (!session?.token || !username) {
+      showMsg(unlockError, "Look up a user first");
+      return;
+    }
+    if (unlockUser?.role === "owner") {
+      showMsg(unlockError, "Owner accounts cannot be deleted");
+      return;
+    }
+    if (
+      !window.confirm(
+        `NUKE @${username}?\n\nThis permanently deletes the account and related social data. This cannot be undone.`,
+      )
+    ) {
+      return;
+    }
+    const typed = window.prompt(
+      `Type the username exactly to confirm deletion:`,
+      "",
+    );
+    if (!typed || typed.trim().toLowerCase() !== username.toLowerCase()) {
+      showMsg(unlockError, "Nuke cancelled — username confirmation did not match");
+      return;
+    }
+    showMsg(unlockError, "");
+    showMsg(unlockOk, "");
+    try {
+      await A.apiFetch("/staff/users/nuke", {
+        method: "POST",
+        token: session.token,
+        body: { username, confirmUsername: typed.trim() },
+      });
+      unlockUser = null;
+      renderUnlock(null);
+      if (unlockForm) unlockForm.reset();
+      showMsg(unlockOk, `Nuked @${username}. Account is gone.`);
+      await loadMembers().catch(() => undefined);
+    } catch (err) {
+      showMsg(unlockError, err?.message || "Nuke failed");
     }
   });
 

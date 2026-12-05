@@ -1423,6 +1423,19 @@ body.auth-open {
   margin-top: 0.35rem;
 }
 
+.desk-nuke {
+  margin-top: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 90, 130, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.desk-nuke__title {
+  color: #ff9bb8;
+}
+
 .desk__flash {
   margin: 0;
   padding: 0.75rem 0.95rem;
