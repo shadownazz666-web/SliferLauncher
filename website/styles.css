@@ -1161,7 +1161,7 @@ body.auth-open {
 
 .desk-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.7fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 1.1fr);
   gap: clamp(1rem, 2.5vw, 1.75rem);
   align-items: stretch;
   padding: clamp(1.1rem, 2vw, 1.45rem) clamp(1.15rem, 2.2vw, 1.6rem);
@@ -1177,6 +1177,10 @@ body.auth-open {
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
   align-content: center;
+}
+
+.desk-hero__meta--ops {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .desk-stat {
@@ -1899,7 +1903,8 @@ body.auth-open {
     grid-template-columns: 1fr;
   }
 
-  .desk-hero__meta {
+  .desk-hero__meta,
+  .desk-hero__meta--ops {
     grid-template-columns: 1fr 1fr;
   }
 

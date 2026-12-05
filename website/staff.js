@@ -30,6 +30,8 @@
   const railRoles = document.getElementById("rail-roles");
   const railUnlock = document.getElementById("rail-unlock");
   const deskStatPending = document.getElementById("desk-stat-pending");
+  const deskStatOnline = document.getElementById("desk-stat-online");
+  const deskStatDownloads = document.getElementById("desk-stat-downloads");
   const deskRoleChip = document.getElementById("desk-role-chip");
   const deskUserChip = document.getElementById("desk-user-chip");
 
@@ -397,6 +399,24 @@
     }
   }
 
+  async function loadOpsStats(token) {
+    try {
+      const stats = await A.apiFetch("/staff/stats", { token });
+      if (deskStatOnline) {
+        deskStatOnline.textContent = String(stats?.online ?? 0);
+      }
+      if (deskStatDownloads) {
+        deskStatDownloads.textContent = String(stats?.websiteDownloads ?? 0);
+      }
+      if (deskStatPending && stats?.pendingApplications != null) {
+        deskStatPending.textContent = String(stats.pendingApplications);
+      }
+    } catch {
+      if (deskStatOnline) deskStatOnline.textContent = "—";
+      if (deskStatDownloads) deskStatDownloads.textContent = "—";
+    }
+  }
+
   async function load() {
     const session = A.loadSession();
     if (!session?.token) {
@@ -406,6 +426,8 @@
       if (deskRoleChip) deskRoleChip.textContent = "—";
       if (deskUserChip) deskUserChip.textContent = "Staff session";
       if (deskStatPending) deskStatPending.textContent = "—";
+      if (deskStatOnline) deskStatOnline.textContent = "—";
+      if (deskStatDownloads) deskStatDownloads.textContent = "—";
       return;
     }
 
@@ -458,23 +480,11 @@
       setDeskPanel(activePanel);
     }
 
-    await loadApps();
-    // Refresh pending count even when viewing another filter.
-    if (filterStatus !== "pending") {
-      try {
-        const pending = await A.apiFetch(`/staff/applications?status=pending`, {
-          token: session.token,
-        });
-        if (deskStatPending) {
-          deskStatPending.textContent = String(
-            (pending?.applications || []).length,
-          );
-        }
-      } catch {
-        /* ignore */
-      }
-    }
-    if (canRoles) await loadMembers();
+    await Promise.all([
+      loadOpsStats(session.token),
+      loadApps(),
+      canRoles ? loadMembers() : Promise.resolve(),
+    ]);
   }
 
   function renderUnlock(user) {
@@ -688,6 +698,13 @@
   window.addEventListener("slifer:session", () => {
     load();
   });
+
+  // Keep online / download digits fresh while the desk is open.
+  window.setInterval(() => {
+    const session = A.loadSession();
+    if (!session?.token || body?.hidden) return;
+    void loadOpsStats(session.token);
+  }, 15_000);
 
   load();
 })();

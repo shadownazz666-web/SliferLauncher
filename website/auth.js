@@ -4,8 +4,8 @@
   /** Same-origin portal — nginx / local preview proxy → store-api /dev. */
   const DEV_PORTAL_URL = "/dev";
   const SESSION_KEY = "slifer.web.session";
-  const DOWNLOAD_URL =
-    "https://github.com/shadownazz666-web/SliferLauncher/releases/latest/download/SliferLauncher_Setup.exe";
+  /** Tracked website download — increments staff counter, then serves the installer. */
+  const DOWNLOAD_URL = "/api/launcher/website-download";
 
   function loadSession() {
     try {

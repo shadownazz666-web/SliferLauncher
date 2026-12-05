@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=10" />
+    <link rel="stylesheet" href="/styles.css?v=11" />
   </head>
   <body class="page-desk">
     <div id="y2k-bg" aria-hidden="true">
@@ -73,7 +73,7 @@
         <a
           class="account-menu__item"
           role="menuitem"
-          href="https://github.com/shadownazz666-web/SliferLauncher/releases/latest/download/SliferLauncher_Setup.exe"
+          href="/api/launcher/website-download"
         >
           Download launcher
         </a>
@@ -212,7 +212,17 @@
             Review developer applications, assign roles, and recover locked accounts — full-width console for Slifer staff.
           </p>
         </div>
-        <div class="desk-hero__meta">
+        <div class="desk-hero__meta desk-hero__meta--ops">
+          <div class="desk-stat glass-chip">
+            <span class="desk-stat__label">Online</span>
+            <strong class="desk-stat__value" id="desk-stat-online">—</strong>
+            <span class="desk-stat__hint">in launcher</span>
+          </div>
+          <div class="desk-stat glass-chip">
+            <span class="desk-stat__label">Downloads</span>
+            <strong class="desk-stat__value" id="desk-stat-downloads">—</strong>
+            <span class="desk-stat__hint">from website</span>
+          </div>
           <div class="desk-stat glass-chip">
             <span class="desk-stat__label">Queue</span>
             <strong class="desk-stat__value" id="desk-stat-pending">—</strong>
@@ -415,8 +425,8 @@
     </main>
 
     <script src="/y2k-bg.js?v=5"></script>
-    <script src="/auth.js?v=10"></script>
+    <script src="/auth.js?v=11"></script>
     <script src="/account.js?v=10"></script>
-    <script src="/staff.js?v=4"></script>
+    <script src="/staff.js?v=5"></script>
   </body>
 </html>
