@@ -24,10 +24,47 @@
   const unlockSetTempBtn = document.getElementById("unlock-set-temp");
   const signinBtn = document.getElementById("staff-signin");
   const pills = document.querySelectorAll(".filter-pill");
+  const railBtns = document.querySelectorAll("[data-desk-panel]");
+  const railRoles = document.getElementById("rail-roles");
+  const railUnlock = document.getElementById("rail-unlock");
+  const deskStatPending = document.getElementById("desk-stat-pending");
+  const deskRoleChip = document.getElementById("desk-role-chip");
+  const deskUserChip = document.getElementById("desk-user-chip");
 
   let filterStatus = "pending";
   let lookupUser = null;
   let unlockUser = null;
+  let activePanel = "apps";
+
+  function panelAllowed(pane) {
+    if (!pane) return false;
+    if (pane.id === "apps-panel") return true;
+    return pane.getAttribute("data-staff-allowed") === "1";
+  }
+
+  function setDeskPanel(panelId) {
+    const target =
+      panelId === "roles" && !panelAllowed(rolesSection)
+        ? "apps"
+        : panelId === "unlock" && !panelAllowed(unlockSection)
+          ? "apps"
+          : panelId;
+    activePanel = target;
+
+    railBtns.forEach((btn) => {
+      const on = btn.getAttribute("data-desk-panel") === target;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+
+    document.querySelectorAll("[data-desk-panel-pane]").forEach((pane) => {
+      const id = pane.getAttribute("data-desk-panel-pane");
+      const allowed = panelAllowed(pane);
+      const on = allowed && id === target;
+      pane.classList.toggle("is-active", on);
+      pane.hidden = !on;
+    });
+  }
 
   function escapeHtml(s) {
     return String(s)
@@ -92,20 +129,35 @@
     }
   }
 
-  function renderApps(applications) {
-    if (!appsList) return;
-    if (!applications.length) {
-      appsList.innerHTML = "";
-      if (appsHint) {
-        appsHint.hidden = false;
-        appsHint.textContent =
-          filterStatus === "pending"
-            ? "No pending applications — queue is clear."
-            : "Nothing in this filter yet.";
-      }
+  function setAppsHint(message, isError) {
+    if (!appsHint) return;
+    if (!message) {
+      appsHint.hidden = true;
+      appsHint.textContent = "";
+      appsHint.classList.remove("desk__flash--ok");
       return;
     }
-    if (appsHint) appsHint.hidden = true;
+    appsHint.hidden = false;
+    appsHint.textContent = message;
+    appsHint.classList.toggle("desk__flash--ok", !isError);
+  }
+
+  function renderApps(applications) {
+    if (!appsList) return;
+    if (filterStatus === "pending" && deskStatPending) {
+      deskStatPending.textContent = String(applications.length);
+    }
+    if (!applications.length) {
+      appsList.innerHTML = "";
+      setAppsHint(
+        filterStatus === "pending"
+          ? "No pending applications — queue is clear."
+          : "Nothing in this filter yet.",
+        false,
+      );
+      return;
+    }
+    setAppsHint("", false);
     appsList.innerHTML = applications
       .map((app) => {
         const handle = app.username ? `@${app.username}` : "no username";
@@ -172,11 +224,18 @@
         `/staff/applications?status=${encodeURIComponent(filterStatus)}`,
         { token: session.token },
       );
-      renderApps(data?.applications || []);
+      const apps = data?.applications || [];
+      if (filterStatus !== "pending" && deskStatPending && deskStatPending.textContent === "—") {
+        // keep placeholder until a pending fetch fills it
+      }
+      renderApps(apps);
+      if (filterStatus === "pending" && deskStatPending) {
+        deskStatPending.textContent = String(apps.length);
+      }
     } catch (err) {
-      if (appsHint) {
-        appsHint.hidden = false;
-        appsHint.textContent = err?.message || "Could not load applications";
+      setAppsHint(err?.message || "Could not load applications", true);
+      if (filterStatus === "pending" && deskStatPending) {
+        deskStatPending.textContent = "!";
       }
     }
   }
@@ -342,6 +401,9 @@
       if (gate) gate.hidden = false;
       if (gateMsg) gateMsg.textContent = "Sign in with an Admin or Owner account.";
       if (body) body.hidden = true;
+      if (deskRoleChip) deskRoleChip.textContent = "—";
+      if (deskUserChip) deskUserChip.textContent = "Staff session";
+      if (deskStatPending) deskStatPending.textContent = "—";
       return;
     }
 
@@ -364,15 +426,53 @@
     if (gate) gate.hidden = true;
     if (body) body.hidden = false;
 
+    if (deskRoleChip) {
+      deskRoleChip.textContent = A.roleLabel(user.role || "admin");
+    }
+    if (deskUserChip) {
+      deskUserChip.textContent =
+        user.username || user.displayName || user.email || "Staff session";
+    }
+
+    const canRoles = Boolean(user.canManageStaff);
+    const canUnlock = Boolean(user.canUnlockAccounts);
+    if (railRoles) railRoles.hidden = !canRoles;
+    if (railUnlock) railUnlock.hidden = !canUnlock;
     if (rolesSection) {
-      rolesSection.hidden = !user.canManageStaff;
+      rolesSection.setAttribute("data-staff-allowed", canRoles ? "1" : "0");
+      rolesSection.hidden = !canRoles || activePanel !== "roles";
     }
     if (unlockSection) {
-      unlockSection.hidden = !user.canUnlockAccounts;
+      unlockSection.setAttribute("data-staff-allowed", canUnlock ? "1" : "0");
+      unlockSection.hidden = !canUnlock || activePanel !== "unlock";
+    }
+
+    if (
+      (activePanel === "roles" && !canRoles) ||
+      (activePanel === "unlock" && !canUnlock)
+    ) {
+      setDeskPanel("apps");
+    } else {
+      setDeskPanel(activePanel);
     }
 
     await loadApps();
-    if (user.canManageStaff) await loadMembers();
+    // Refresh pending count even when viewing another filter.
+    if (filterStatus !== "pending") {
+      try {
+        const pending = await A.apiFetch(`/staff/applications?status=pending`, {
+          token: session.token,
+        });
+        if (deskStatPending) {
+          deskStatPending.textContent = String(
+            (pending?.applications || []).length,
+          );
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+    if (canRoles) await loadMembers();
   }
 
   function renderUnlock(user) {
@@ -429,6 +529,14 @@
       pill.classList.add("is-active");
       filterStatus = pill.getAttribute("data-status") || "pending";
       loadApps();
+    });
+  });
+
+  railBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.hidden) return;
+      const panel = btn.getAttribute("data-desk-panel");
+      if (panel) setDeskPanel(panel);
     });
   });
 

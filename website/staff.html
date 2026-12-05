@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=8" />
+    <link rel="stylesheet" href="/styles.css?v=9" />
   </head>
   <body class="page-desk">
     <div id="y2k-bg" aria-hidden="true">
@@ -203,16 +203,30 @@
       </div>
     </div>
 
-    <main class="desk desk--wide">
-      <section class="desk__intro" data-reveal>
-        <p class="glass-kicker glass-text">Governance</p>
-        <h1 class="desk__brand chrome-type">Staff desk</h1>
-        <p class="desk__lede glass-text">
-          Review developer applications. Owners can also grant Admin, Mod, and Dev roles.
-        </p>
-      </section>
+    <main class="desk desk--console">
+      <header class="desk-hero glass-panel">
+        <div class="desk-hero__copy">
+          <p class="glass-kicker glass-text">Operations</p>
+          <h1 class="desk__brand chrome-type">Staff desk</h1>
+          <p class="desk__lede glass-text">
+            Review developer applications, assign roles, and recover locked accounts — full-width console for Slifer staff.
+          </p>
+        </div>
+        <div class="desk-hero__meta">
+          <div class="desk-stat glass-chip">
+            <span class="desk-stat__label">Queue</span>
+            <strong class="desk-stat__value" id="desk-stat-pending">—</strong>
+            <span class="desk-stat__hint">pending apps</span>
+          </div>
+          <div class="desk-stat glass-chip">
+            <span class="desk-stat__label">Signed in</span>
+            <strong class="desk-stat__value desk-stat__value--sm" id="desk-role-chip">—</strong>
+            <span class="desk-stat__hint" id="desk-user-chip">Staff session</span>
+          </div>
+        </div>
+      </header>
 
-      <section class="desk__panel glass-panel" id="staff-gate" hidden>
+      <section class="desk__panel desk-gate glass-panel" id="staff-gate" hidden>
         <p class="glass-text" id="staff-gate-msg">Sign in with an Admin or Owner account.</p>
         <button type="button" class="cta cta-glow" id="staff-signin">
           <span class="cta__label">Sign in</span>
@@ -220,85 +234,180 @@
         </button>
       </section>
 
-      <div id="staff-body" hidden>
-        <section class="desk__section">
-          <div class="desk__section-head">
-            <h2 class="desk__section-title chrome-type">Applications</h2>
-            <div class="filter-pills" role="tablist" aria-label="Application status">
-              <button type="button" class="filter-pill is-active" data-status="pending">Pending</button>
-              <button type="button" class="filter-pill" data-status="approved">Approved</button>
-              <button type="button" class="filter-pill" data-status="denied">Denied</button>
-              <button type="button" class="filter-pill" data-status="all">All</button>
-            </div>
-          </div>
-          <p class="desk__hint glass-text" id="apps-hint" hidden></p>
-          <div class="app-list" id="apps-list"></div>
-        </section>
+      <div class="desk-console" id="staff-body" hidden>
+        <aside class="desk-rail glass-panel" aria-label="Staff tools">
+          <p class="desk-rail__label">Workspace</p>
+          <nav class="desk-rail__nav" role="tablist" aria-orientation="vertical">
+            <button
+              type="button"
+              class="desk-rail__btn is-active"
+              role="tab"
+              aria-selected="true"
+              data-desk-panel="apps"
+              id="rail-apps"
+            >
+              <span class="desk-rail__icon" aria-hidden="true">◈</span>
+              <span class="desk-rail__text">
+                <strong>Applications</strong>
+                <small>Approve &amp; deny</small>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="desk-rail__btn"
+              role="tab"
+              aria-selected="false"
+              data-desk-panel="roles"
+              id="rail-roles"
+              hidden
+            >
+              <span class="desk-rail__icon" aria-hidden="true">⬡</span>
+              <span class="desk-rail__text">
+                <strong>Roles</strong>
+                <small>Staff roster</small>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="desk-rail__btn"
+              role="tab"
+              aria-selected="false"
+              data-desk-panel="unlock"
+              id="rail-unlock"
+              hidden
+            >
+              <span class="desk-rail__icon" aria-hidden="true">◎</span>
+              <span class="desk-rail__text">
+                <strong>Recovery</strong>
+                <small>2FA &amp; passwords</small>
+              </span>
+            </button>
+          </nav>
+          <p class="desk-rail__foot glass-text">
+            Actions are logged by account. Handle player data carefully.
+          </p>
+        </aside>
 
-        <section class="desk__section" id="roles-section" hidden>
-          <div class="desk__section-head">
-            <h2 class="desk__section-title chrome-type">Roles</h2>
-          </div>
-          <form class="role-grant glass-panel glass-panel--sm" id="role-form">
-            <p class="desk__hint glass-text">Look up a username, then assign a role below Owner.</p>
-            <div class="role-grant__row">
-              <label class="auth-field role-grant__lookup">
-                <span>Username</span>
-                <input name="username" type="text" required minlength="2" maxlength="32" autocomplete="username" />
-              </label>
-              <button type="button" class="cta cta-glow role-grant__find" id="role-lookup">
-                <span class="cta__label">Find</span>
-                <span class="cta__shine" aria-hidden="true"></span>
-              </button>
+        <div class="desk-workspace">
+          <section
+            class="desk-panel is-active"
+            id="apps-panel"
+            role="tabpanel"
+            data-desk-panel-pane="apps"
+            aria-labelledby="rail-apps"
+          >
+            <div class="desk__section-head">
+              <div>
+                <h2 class="desk__section-title chrome-type">Applications</h2>
+                <p class="desk__hint glass-text">Developer applications awaiting review.</p>
+              </div>
+              <div class="filter-pills" role="tablist" aria-label="Application status">
+                <button type="button" class="filter-pill is-active" data-status="pending">Pending</button>
+                <button type="button" class="filter-pill" data-status="approved">Approved</button>
+                <button type="button" class="filter-pill" data-status="denied">Denied</button>
+                <button type="button" class="filter-pill" data-status="all">All</button>
+              </div>
             </div>
-            <div class="role-grant__result" id="role-result" hidden></div>
-            <p class="auth-error" id="role-error" hidden></p>
-            <p class="auth-ok" id="role-ok" hidden></p>
-          </form>
-          <div class="member-list" id="members-list"></div>
-        </section>
+            <p class="desk__flash" id="apps-hint" hidden></p>
+            <div class="app-list app-list--grid" id="apps-list"></div>
+          </section>
 
-        <section class="desk__section" id="unlock-section" hidden>
-          <div class="desk__section-head">
-            <h2 class="desk__section-title chrome-type">Account recovery</h2>
-          </div>
-          <form class="role-grant glass-panel glass-panel--sm" id="unlock-form">
-            <p class="desk__hint glass-text">
-              For locked-out players: clear 2FA and/or set a temporary password (they must change it on next login).
-            </p>
-            <div class="role-grant__row">
-              <label class="auth-field role-grant__lookup">
-                <span>Username</span>
-                <input name="username" type="text" required minlength="2" maxlength="32" autocomplete="username" />
+          <section
+            class="desk-panel"
+            id="roles-section"
+            role="tabpanel"
+            data-desk-panel-pane="roles"
+            aria-labelledby="rail-roles"
+            hidden
+          >
+            <div class="desk__section-head">
+              <div>
+                <h2 class="desk__section-title chrome-type">Roles</h2>
+                <p class="desk__hint glass-text">Look up a username, then assign a role below Owner.</p>
+              </div>
+            </div>
+            <div class="desk-split">
+              <form class="role-grant glass-panel glass-panel--sm desk-tool-card" id="role-form">
+                <h3 class="desk-tool-card__title">Quick assign</h3>
+                <div class="role-grant__row">
+                  <label class="auth-field role-grant__lookup">
+                    <span>Username</span>
+                    <input name="username" type="text" required minlength="2" maxlength="32" autocomplete="username" />
+                  </label>
+                  <button type="button" class="cta cta-glow role-grant__find" id="role-lookup">
+                    <span class="cta__label">Find</span>
+                    <span class="cta__shine" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div class="role-grant__result" id="role-result" hidden></div>
+                <p class="auth-error" id="role-error" hidden></p>
+                <p class="auth-ok" id="role-ok" hidden></p>
+              </form>
+              <div class="desk-tool-card glass-panel glass-panel--sm desk-tool-card--fill">
+                <h3 class="desk-tool-card__title">Staff roster</h3>
+                <div class="member-list member-list--dense" id="members-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="desk-panel"
+            id="unlock-section"
+            role="tabpanel"
+            data-desk-panel-pane="unlock"
+            aria-labelledby="rail-unlock"
+            hidden
+          >
+            <div class="desk__section-head">
+              <div>
+                <h2 class="desk__section-title chrome-type">Account recovery</h2>
+                <p class="desk__hint glass-text">
+                  Clear 2FA and/or set a temporary password. Players must change it on next login.
+                </p>
+              </div>
+            </div>
+            <form class="role-grant glass-panel glass-panel--sm desk-tool-card desk-tool-card--recovery" id="unlock-form">
+              <div class="role-grant__row">
+                <label class="auth-field role-grant__lookup">
+                  <span>Username</span>
+                  <input name="username" type="text" required minlength="2" maxlength="32" autocomplete="username" />
+                </label>
+                <button type="button" class="cta cta-glow role-grant__find" id="unlock-lookup">
+                  <span class="cta__label">Find</span>
+                  <span class="cta__shine" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="role-grant__result" id="unlock-result" hidden></div>
+              <label class="auth-field">
+                <span>Temporary password</span>
+                <input
+                  name="tempPassword"
+                  type="text"
+                  minlength="6"
+                  maxlength="128"
+                  autocomplete="off"
+                  placeholder="Optional — min 6 chars"
+                />
               </label>
-              <button type="button" class="cta cta-glow role-grant__find" id="unlock-lookup">
-                <span class="cta__label">Find</span>
-                <span class="cta__shine" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="role-grant__result" id="unlock-result" hidden></div>
-            <label class="auth-field" style="margin-top: 0.75rem">
-              <span>Temporary password</span>
-              <input name="tempPassword" type="text" minlength="6" maxlength="128" autocomplete="off" placeholder="Optional — min 6 chars" />
-            </label>
-            <label class="auth-field" style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem">
-              <input name="clear2fa" type="checkbox" checked />
-              <span>Also clear 2FA on this account</span>
-            </label>
-            <div class="role-grant__row" style="margin-top:0.75rem;gap:0.5rem;flex-wrap:wrap">
-              <button type="button" class="pill-btn" id="unlock-clear-2fa">Clear 2FA only</button>
-              <button type="button" class="pill-btn pill-btn--ok" id="unlock-set-temp">Set temp password</button>
-            </div>
-            <p class="auth-error" id="unlock-error" hidden></p>
-            <p class="auth-ok" id="unlock-ok" hidden></p>
-          </form>
-        </section>
+              <label class="desk-check">
+                <input name="clear2fa" type="checkbox" checked />
+                <span>Also clear 2FA on this account</span>
+              </label>
+              <div class="role-grant__row desk-recovery-actions">
+                <button type="button" class="pill-btn" id="unlock-clear-2fa">Clear 2FA only</button>
+                <button type="button" class="pill-btn pill-btn--ok" id="unlock-set-temp">Set temp password</button>
+              </div>
+              <p class="auth-error" id="unlock-error" hidden></p>
+              <p class="auth-ok" id="unlock-ok" hidden></p>
+            </form>
+          </section>
+        </div>
       </div>
     </main>
 
     <script src="/y2k-bg.js?v=5"></script>
     <script src="/auth.js?v=10"></script>
     <script src="/account.js?v=10"></script>
-    <script src="/staff.js?v=2"></script>
+    <script src="/staff.js?v=3"></script>
   </body>
 </html>
