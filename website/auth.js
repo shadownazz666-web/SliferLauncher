@@ -4,8 +4,45 @@
   /** Same-origin portal — nginx / local preview proxy → store-api /dev. */
   const DEV_PORTAL_URL = "/dev";
   const SESSION_KEY = "slifer.web.session";
-  /** Tracked website download — increments staff counter, then serves the installer. */
+  /** Website Download button — serves the installer (count is via click beacon). */
   const DOWNLOAD_URL = "/api/launcher/website-download";
+  const DOWNLOAD_HIT_URL = "/api/launcher/website-download-hit";
+
+  /** Staff desk counter: only real Download button clicks on the site. */
+  function trackWebsiteDownloadClick() {
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(DOWNLOAD_HIT_URL);
+        return;
+      }
+      void fetch(DOWNLOAD_HIT_URL, {
+        method: "POST",
+        keepalive: true,
+        credentials: "omit",
+      });
+    } catch {
+      /* ignore — download should still proceed */
+    }
+  }
+
+  function bindWebsiteDownloadTracking() {
+    const nodes = document.querySelectorAll(
+      `a[href="${DOWNLOAD_URL}"], a[href="/api/launcher/website-download"]`,
+    );
+    for (const el of nodes) {
+      if (el.dataset.downloadTracked === "1") continue;
+      el.dataset.downloadTracked = "1";
+      el.addEventListener("click", () => {
+        trackWebsiteDownloadClick();
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindWebsiteDownloadTracking);
+  } else {
+    bindWebsiteDownloadTracking();
+  }
 
   function loadSession() {
     try {
