@@ -165,7 +165,7 @@
     appsList.innerHTML = applications
       .map((app) => {
         const handle = app.username ? `@${app.username}` : "no username";
-        const portfolio = app.portfolioUrl
+        const portfolio = /^https?:\/\//i.test(app.portfolioUrl || "")
           ? `<a class="app-card__link" href="${escapeHtml(
               app.portfolioUrl,
             )}" target="_blank" rel="noopener noreferrer">Portfolio</a>`
