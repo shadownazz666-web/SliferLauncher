@@ -22,11 +22,53 @@
     });
   });
 
+  const friends = document.getElementById("pad-friends");
+  function setFriendsOpen(open) {
+    if (!friends) return;
+    friends.hidden = !open;
+    pad.dataset.friends = open ? "open" : "closed";
+  }
+  pad.querySelector("[data-friends-toggle]")?.addEventListener("click", () => {
+    setFriendsOpen(Boolean(friends?.hidden));
+  });
+  pad.querySelector("[data-friends-close]")?.addEventListener("click", () => setFriendsOpen(false));
+
+  // Launcher shows the season link for all of December (UTC).
+  const season = document.getElementById("pad-season");
+  if (season) season.hidden = new Date().getUTCMonth() !== 11;
+
   pad.querySelectorAll("[data-chip]").forEach((chip) => {
     chip.addEventListener("click", () => {
-      const row = chip.parentElement;
-      if (!row) return;
-      row.querySelectorAll("[data-chip]").forEach((c) => c.classList.toggle("is-on", c === chip));
+      const group = chip.dataset.chip;
+      pad.querySelectorAll(`[data-chip="${group}"]`).forEach((c) => c.classList.toggle("is-on", c === chip));
+    });
+  });
+
+  pad.querySelectorAll("[data-group-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const rows = btn.closest(".pad__group")?.querySelector(".pad__rows");
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      const label = btn.closest(".pad__group-h")?.querySelector(".pad__group-label")?.textContent?.trim() || "";
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", `${open ? "Collapse" : "Expand"} ${label}`);
+      if (rows) rows.hidden = !open;
+    });
+  });
+
+  pad.querySelectorAll(".pad__row").forEach((row) => {
+    row.addEventListener("click", () => {
+      pad.querySelectorAll(".pad__row").forEach((r) => r.classList.toggle("is-active", r === row));
+    });
+  });
+
+  pad.querySelectorAll("[data-section-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const section = btn.closest("section");
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      section?.querySelectorAll(".pad__recent-row, .pad__grid, .pad__scroll-btns").forEach((el) => {
+        el.hidden = !open;
+      });
     });
   });
 
@@ -34,57 +76,50 @@
   pad.querySelectorAll("[data-scroll]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const dir = Number(btn.getAttribute("data-scroll")) || 1;
-      recent?.scrollBy({ left: dir * 360, behavior: "smooth" });
+      recent?.scrollBy({ left: dir * 420, behavior: "smooth" });
     });
   });
 
-  const chatName = pad.querySelector(".pad__chat-h .pad__fname");
-  const chatStatus = pad.querySelector(".pad__chat-h .pad__fstatus");
-  const chatFav = pad.querySelector(".pad__chat-h .pad__fav");
-  const chatInput = pad.querySelector(".pad__chat-compose input");
+  const chat = pad.querySelector(".fw__chat");
+  const chatAv = document.getElementById("fw-chat-av");
+  const chatName = document.getElementById("fw-chat-name");
+  const chatSub = document.getElementById("fw-chat-sub");
+  const chatInput = document.getElementById("fw-chat-input");
   pad.querySelectorAll("[data-friend]").forEach((row) => {
     row.addEventListener("click", () => {
       pad.querySelectorAll("[data-friend]").forEach((r) => r.classList.toggle("is-sel", r === row));
-      const name = row.querySelector(".pad__fname")?.textContent?.trim() || "Friend";
-      const status = row.querySelector(".pad__fstatus");
-      const initial = row.querySelector(".pad__fav")?.textContent?.trim() || "?";
-      if (chatName) chatName.textContent = name;
-      if (chatFav) chatFav.textContent = initial;
-      if (chatStatus && status) {
-        chatStatus.className = status.className;
-        chatStatus.innerHTML = status.innerHTML;
+      const name = row.querySelector(".fw__name")?.textContent?.trim() || "Friend";
+      const av = row.querySelector(".fw__av");
+      if (chat) chat.dataset.tone = row.dataset.tone || "on";
+      if (chatAv && av) {
+        chatAv.textContent = av.textContent;
+        chatAv.style.cssText = av.style.cssText;
       }
+      if (chatName) chatName.textContent = name;
+      if (chatSub) chatSub.textContent = `@${row.dataset.handle} · ${row.dataset.sub}`;
       if (chatInput) chatInput.placeholder = `Message ${name}`;
     });
   });
-
-  [
-    document.getElementById("taste-name"),
-    document.getElementById("taste-persona"),
-    document.getElementById("taste-friends-me"),
-  ]
-    .filter(Boolean)
-    .forEach((el) => {
-      el.textContent = "Player";
-    });
 
   setView(pad.dataset.view || "library");
 
   // Mirrors THEME_PRESETS in the launcher (src/types/theme.ts).
   const THEMES = {
-    slifer: { accent: "#e11d2e", glow: "#ff3b4e", gold: "#e8c36a", ivory: "#f6f1ea", void: "#07060a" },
-    obsidian: { accent: "#94a3b8", glow: "#cbd5e1", gold: "#e2e8f0", ivory: "#f1f5f9", void: "#0a0c10" },
-    void: { accent: "#8b5cf6", glow: "#a78bfa", gold: "#c4b5fd", ivory: "#f3e8ff", void: "#08060f" },
-    ember: { accent: "#ea580c", glow: "#fb923c", gold: "#fbbf24", ivory: "#fff7ed", void: "#0c0806" },
-    aurora: { accent: "#0d9488", glow: "#2dd4bf", gold: "#67e8f9", ivory: "#ecfeff", void: "#061014" },
+    slifer: { accent: "#e11d2e", glow: "#ff3b4e", gold: "#e8c36a", ivory: "#f6f1ea", void: "#07060a", opacity: 0.28, blur: 42 },
+    obsidian: { accent: "#94a3b8", glow: "#cbd5e1", gold: "#e2e8f0", ivory: "#f1f5f9", void: "#0a0c10", opacity: 0.32, blur: 36 },
+    void: { accent: "#8b5cf6", glow: "#a78bfa", gold: "#c4b5fd", ivory: "#f3e8ff", void: "#08060f", opacity: 0.34, blur: 40 },
+    ember: { accent: "#ea580c", glow: "#fb923c", gold: "#fbbf24", ivory: "#fff7ed", void: "#0c0806", opacity: 0.3, blur: 34 },
+    aurora: { accent: "#0d9488", glow: "#2dd4bf", gold: "#67e8f9", ivory: "#ecfeff", void: "#061014", opacity: 0.3, blur: 38 },
   };
   const THEME_KEY = "slifer-site-theme";
   const rgb = (hex) => {
     const n = parseInt(hex.slice(1), 16);
     return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
   };
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
   const themeButtons = [...document.querySelectorAll("[data-theme]")];
 
+  // Same derivation as applyThemeToDocument in the launcher (src/lib/theme.ts).
   function applyTheme(id) {
     const t = THEMES[id] || THEMES.slifer;
     pad.style.setProperty("--accent-rgb", rgb(t.accent));
@@ -92,6 +127,9 @@
     pad.style.setProperty("--gold-rgb", rgb(t.gold));
     pad.style.setProperty("--void-rgb", rgb(t.void));
     pad.style.setProperty("--ivory", t.ivory);
+    pad.style.setProperty("--glass-blur", `${t.blur}px`);
+    pad.style.setProperty("--glass-sidebar-opacity", String(clamp(t.opacity + 0.12, 0.2, 0.9)));
+    pad.style.setProperty("--glass-header-opacity", String(clamp(t.opacity - 0.14, 0.1, 0.7)));
     const root = document.documentElement.style;
     root.setProperty("--accent", t.accent);
     root.setProperty("--accent-ink", t.glow);

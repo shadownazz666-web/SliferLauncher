@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=20" />
+    <link rel="stylesheet" href="/styles.css?v=21" />
   </head>
   <body>
     <header class="top glass-chip">
@@ -286,22 +286,26 @@
                 <button type="button" class="pad__nav-link" data-view="library" disabled>Slifer Store</button>
                 <button type="button" class="pad__nav-link is-active" data-view="library" data-nav="library">Library</button>
               </nav>
+              <div class="pad__season" id="pad-season" hidden>
+                <button type="button" class="pad__season-link" disabled>XMAS ASSAULT</button>
+              </div>
               <div class="pad__actions">
                 <button type="button" class="pad__icon" disabled aria-label="Emulator Mode" title="Emulator Mode">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></svg>
                 </button>
-                <button type="button" class="pad__icon" disabled aria-label="Updates">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <button type="button" class="pad__icon" disabled aria-label="Updates" title="Updates">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                 </button>
-                <button type="button" class="pad__icon" data-view="friends" data-nav="friends" aria-label="Friends">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <button type="button" class="pad__icon" data-friends-toggle aria-label="Friends" title="Friends">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                </button>
+                <button type="button" class="pad__icon" disabled aria-label="Community" title="Community">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
                 </button>
                 <button type="button" class="pad__profile" data-view="style" data-nav="style" aria-label="Open profile">
-                  <span class="pad__avatar" aria-hidden="true"></span>
-                  <span class="pad__who">
-                    <span class="pad__name" id="taste-name">Player</span>
-                    <span class="pad__chev" aria-hidden="true"></span>
-                  </span>
+                  <span class="pad__avatar" aria-hidden="true">P</span>
+                  <span class="pad__name" id="taste-name">Player</span>
+                  <svg class="pad__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
                 <div class="pad__win" aria-hidden="true">
                   <span class="pad__win-btn" title="Minimize">
@@ -322,7 +326,7 @@
               <aside class="pad__list">
                 <div class="pad__list-top">
                   <label class="pad__search">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <input type="search" placeholder="Search by name" disabled />
                   </label>
                   <div class="pad__tabs">
@@ -332,62 +336,80 @@
                 </div>
                 <div class="pad__groups">
                   <div class="pad__group">
-                    <button type="button" class="pad__group-h" disabled>
-                      <span class="pad__chev-d"></span> STEAM
-                    </button>
-                    <ul class="pad__rows">
-                      <li>7 Days to Die</li>
-                      <li>Borderless Gaming</li>
-                      <li>Halo: MCC</li>
-                      <li>Killing Floor 3</li>
-                      <li class="is-hot">Overwatch®</li>
-                      <li>Phasmophobia</li>
-                      <li>Quake Champions</li>
-                      <li>Raft</li>
-                      <li>Six Days in Fallujah</li>
-                    </ul>
+                    <div class="pad__group-h">
+                      <button type="button" class="pad__group-chev" data-group-toggle aria-expanded="true" aria-label="Collapse STEAM">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <span class="pad__group-label">STEAM</span>
+                    </div>
+                    <div class="pad__rows">
+                      <button type="button" class="pad__row"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/251570/library_600x900.jpg" alt="" loading="lazy" />7 Days to Die</button>
+                      <button type="button" class="pad__row"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/976730/library_600x900.jpg" alt="" loading="lazy" />Halo: The Master Chief Collection</button>
+                      <button type="button" class="pad__row is-active"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2357570/library_600x900.jpg" alt="" loading="lazy" />Overwatch®</button>
+                      <button type="button" class="pad__row"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/library_600x900.jpg" alt="" loading="lazy" />Palworld</button>
+                      <button type="button" class="pad__row"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/739630/library_600x900.jpg" alt="" loading="lazy" />Phasmophobia</button>
+                      <button type="button" class="pad__row"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/648800/library_600x900.jpg" alt="" loading="lazy" />Raft</button>
+                      <button type="button" class="pad__row"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1548850/library_600x900.jpg" alt="" loading="lazy" />Six Days in Fallujah</button>
+                      <button type="button" class="pad__row"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1237970/library_600x900.jpg" alt="" loading="lazy" />Titanfall® 2</button>
+                    </div>
                   </div>
                   <div class="pad__group">
-                    <button type="button" class="pad__group-h is-closed" disabled>
-                      <span class="pad__chev-d"></span> ROCKSTAR GAMES
-                    </button>
-                  </div>
-                  <div class="pad__group">
-                    <button type="button" class="pad__group-h is-closed" disabled>
-                      <span class="pad__chev-d"></span> ROBLOX
-                    </button>
-                  </div>
-                  <div class="pad__group">
-                    <button type="button" class="pad__group-h is-closed" disabled>
-                      <span class="pad__chev-d"></span> SLIFER STORE
-                    </button>
+                    <div class="pad__group-h">
+                      <button type="button" class="pad__group-chev" data-group-toggle aria-expanded="true" aria-label="Collapse ROCKSTAR GAMES">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <span class="pad__group-label">ROCKSTAR GAMES</span>
+                    </div>
+                    <div class="pad__rows">
+                      <button type="button" class="pad__row"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg" alt="" loading="lazy" />Grand Theft Auto V</button>
+                    </div>
                   </div>
                 </div>
                 <div class="pad__list-foot">
-                  <button type="button" class="pad__scan" disabled>Scan</button>
-                  <button type="button" class="pad__add" disabled><span>+</span> Add a Game</button>
+                  <button type="button" class="pad__scan" disabled>
+                    Scan
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <button type="button" class="pad__add" disabled>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+                    Add a Game
+                  </button>
                 </div>
               </aside>
 
-              <main class="pad__main">
+              <div class="pad__col">
+              <div class="pad__toolbar">
                 <div class="pad__filters" role="group" aria-label="Library filters">
-                  <button type="button" class="pad__chip is-on" data-chip>All</button>
-                  <button type="button" class="pad__chip" data-chip>Favorites</button>
-                  <button type="button" class="pad__chip" data-chip>Hidden</button>
+                  <button type="button" class="pad__chip is-on" data-chip="shelf">All</button>
+                  <button type="button" class="pad__chip" data-chip="shelf">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    Favorites
+                  </button>
+                  <button type="button" class="pad__chip" data-chip="shelf">Hidden</button>
                   <span class="pad__sep" aria-hidden="true"></span>
-                  <button type="button" class="pad__chip" data-chip>A–Z</button>
-                  <button type="button" class="pad__chip" data-chip>Last played</button>
-                  <button type="button" class="pad__chip" data-chip>Playtime</button>
-                  <button type="button" class="pad__chip" data-chip>Date added</button>
-                  <button type="button" class="pad__chip" data-chip>Custom</button>
+                  <button type="button" class="pad__chip is-on" data-chip="sort">A–Z</button>
+                  <button type="button" class="pad__chip" data-chip="sort">Last played</button>
+                  <button type="button" class="pad__chip" data-chip="sort">Playtime</button>
+                  <button type="button" class="pad__chip" data-chip="sort">Date added</button>
+                  <button type="button" class="pad__chip" data-chip="sort">Custom</button>
                 </div>
-
+              </div>
+              <main class="pad__main">
                 <section class="pad__recent">
                   <div class="pad__sec-h">
-                    <h3>Recent Games</h3>
+                    <h3>
+                      <button type="button" class="pad__sec-toggle" data-section-toggle aria-expanded="true">
+                        Recent Games
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                    </h3>
                     <div class="pad__scroll-btns">
-                      <button type="button" class="pad__scroll-btn" data-scroll="-1" aria-label="Scroll left">‹</button>
-                      <button type="button" class="pad__scroll-btn" data-scroll="1" aria-label="Scroll right">›</button>
+                      <button type="button" class="pad__scroll-btn" data-scroll="-1" aria-label="Scroll recent games left">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                      </button>
+                      <button type="button" class="pad__scroll-btn" data-scroll="1" aria-label="Scroll recent games right">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                      </button>
                     </div>
                   </div>
                   <div class="pad__recent-row" id="pad-recent">
@@ -399,7 +421,7 @@
                         </div>
                         <div class="pad__featured-meta">
                           <button type="button" class="pad__play" aria-label="Play">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3l14 9-14 9z"/></svg>
                             Play
                           </button>
                           <div>
@@ -440,27 +462,36 @@
 
                 <section class="pad__all">
                   <div class="pad__sec-h">
-                    <h3>All Games <span>(9)</span></h3>
+                    <h3>
+                      <button type="button" class="pad__sec-toggle" data-section-toggle aria-expanded="true">
+                        All Games <span>(9)</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                    </h3>
                     <label class="pad__sort">
                       Sort by
                       <select disabled>
                         <option>Alphabetical</option>
+                        <option>Recent</option>
+                        <option>Playtime</option>
+                        <option>Date added</option>
                       </select>
                     </label>
                   </div>
                   <div class="pad__grid">
                     <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/251570/library_600x900.jpg" alt="7 Days to Die" loading="lazy" /></button>
-                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/library_600x900.jpg" alt="Palworld" loading="lazy" /></button>
                     <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg" alt="Grand Theft Auto V" loading="lazy" /></button>
                     <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/976730/library_600x900.jpg" alt="Halo: The Master Chief Collection" loading="lazy" /></button>
-                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1237970/library_600x900.jpg" alt="Titanfall 2" loading="lazy" /></button>
                     <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2357570/library_600x900.jpg" alt="Overwatch®" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/library_600x900.jpg" alt="Palworld" loading="lazy" /></button>
                     <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/739630/library_600x900.jpg" alt="Phasmophobia" loading="lazy" /></button>
                     <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/648800/library_600x900.jpg" alt="Raft" loading="lazy" /></button>
-                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1549250/library_600x900.jpg" alt="Six Days in Fallujah" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1548850/library_600x900.jpg" alt="Six Days in Fallujah" loading="lazy" /></button>
+                    <button type="button" class="pad__poster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1237970/library_600x900.jpg" alt="Titanfall® 2" loading="lazy" /></button>
                   </div>
                 </section>
               </main>
+              </div>
             </div>
 
             <!-- PROFILE (default cosmetics) -->
@@ -520,9 +551,9 @@
                           </span>
                         </li>
                         <li>
-                          <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/356130/header.jpg" alt="" />
+                          <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/648800/library_600x900.jpg" alt="" />
                           <span>
-                            <strong>Launched Quake Champions</strong>
+                            <strong>Launched Raft</strong>
                             <small>Yesterday</small>
                           </span>
                         </li>
@@ -542,6 +573,18 @@
                       </div>
                       <p class="pp__muted">9 games owned · 14 hours on record</p>
                     </section>
+                    <section class="pp__box">
+                      <h4 class="pp__box-h">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        Comments
+                      </h4>
+                      <p class="pp__muted">Leave a note on this profile — local for now.</p>
+                      <form class="pp__comment" onsubmit="return false">
+                        <input type="text" placeholder="Add a comment…" disabled />
+                        <button type="button" disabled>Post</button>
+                      </form>
+                      <p class="pp__muted pp__empty">No comments yet.</p>
+                    </section>
                   </div>
                   <aside class="pp__side">
                     <section class="pp__box">
@@ -551,9 +594,9 @@
                     <section class="pp__box">
                       <h4>Friends</h4>
                       <div class="pp__friends">
-                        <span class="pp__friend" title="Rook">R</span>
-                        <span class="pp__friend" title="Mika">M</span>
-                        <span class="pp__friend" title="Dex">D</span>
+                        <span class="pp__friend" style="--ring:#5ba8ff" title="Rook">R</span>
+                        <span class="pp__friend" style="--ring:#84cc16" title="Mika">M</span>
+                        <span class="pp__friend" style="--ring:#3f3f46" title="Dex">D</span>
                       </div>
                       <button type="button" class="pp__link" disabled>View friends</button>
                     </section>
@@ -561,8 +604,11 @@
                       <h4>Badges</h4>
                       <div class="pp__badges">
                         <img src="/assets/taste/welcome.png" alt="Welcome!" title="Welcome!" />
+                        <span class="pp__slot" aria-hidden="true"></span>
+                        <span class="pp__slot" aria-hidden="true"></span>
+                        <span class="pp__slot" aria-hidden="true"></span>
                       </div>
-                      <p class="pp__muted">Welcome! is yours from day one.</p>
+                      <p class="pp__muted">Welcome! is yours from day one. Season Assault badges stay forever once claimed — click any to feature it in the corner.</p>
                       <button type="button" class="pp__link" disabled>Open badges</button>
                     </section>
                     <section class="pp__box">
@@ -570,74 +616,138 @@
                       <p class="pp__muted">Unlock Store cosmetics — fonts, borders, and background themes show up here.</p>
                       <button type="button" class="pp__link" disabled>Open inventory</button>
                     </section>
+                    <section class="pp__box">
+                      <h4>Snapshots</h4>
+                      <p class="pp__muted">Screenshots from your library — share, keep, or delete them here.</p>
+                      <button type="button" class="pp__link" disabled>Open snapshots</button>
+                    </section>
+                    <section class="pp__box">
+                      <h4>Groups</h4>
+                      <p class="pp__muted">You have not joined any Slifer groups yet.</p>
+                    </section>
                   </aside>
                 </div>
               </div>
             </div>
 
-            <!-- FRIENDS -->
-            <div class="pad__body pad__body--friends" data-panel="friends" hidden>
-              <aside class="pad__friends-side">
-                <div class="pad__friends-self">
-                  <span class="pad__avatar"></span>
+            <!-- FRIENDS (separate window in the launcher) -->
+            <div class="fw" id="pad-friends" role="dialog" aria-label="Friends window" hidden>
+              <div class="fw__titlebar">
+                <div class="fw__title">
+                  <span class="fw__title-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                  </span>
                   <div>
-                    <p class="pad__fname" id="taste-friends-me">Player</p>
-                    <p class="pad__fstatus"><span class="pad__dot is-on"></span> Online</p>
+                    <p class="fw__title-name">Friends</p>
+                    <p class="fw__title-sub">Live chat</p>
                   </div>
                 </div>
-                <div class="pad__add-friend">
-                  <input type="text" placeholder="Add by username" disabled />
-                  <button type="button" disabled aria-label="Add">+</button>
-                </div>
-                <div class="pad__friend-sec">
-                  <p class="pad__sec-label">In-game</p>
-                  <button type="button" class="pad__friend is-sel" data-friend="rook">
-                    <span class="pad__fav">R</span>
-                    <span>
-                      <span class="pad__fname">Rook</span>
-                      <span class="pad__fstatus is-game"><span class="pad__dot is-game"></span> Playing Overwatch®</span>
-                    </span>
+                <div class="pad__win fw__win">
+                  <span class="pad__win-btn" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </span>
+                  <button type="button" class="pad__win-btn pad__win-btn--close" data-friends-close aria-label="Close Friends">
+                    <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
                   </button>
                 </div>
-                <div class="pad__friend-sec">
-                  <p class="pad__sec-label">Online</p>
-                  <button type="button" class="pad__friend" data-friend="mika">
-                    <span class="pad__fav">M</span>
-                    <span>
-                      <span class="pad__fname">Mika</span>
-                      <span class="pad__fstatus"><span class="pad__dot is-on"></span> Online</span>
+              </div>
+
+              <div class="fw__body">
+                <aside class="fw__side">
+                  <div class="fw__self">
+                    <span class="fw__self-av">
+                      P
+                      <span class="fw__self-dot" aria-hidden="true"></span>
                     </span>
-                  </button>
-                </div>
-                <div class="pad__friend-sec">
-                  <p class="pad__sec-label">Offline</p>
-                  <button type="button" class="pad__friend" data-friend="dex">
-                    <span class="pad__fav">D</span>
-                    <span>
-                      <span class="pad__fname">Dex</span>
-                      <span class="pad__fstatus"><span class="pad__dot is-off"></span> Offline</span>
-                    </span>
-                  </button>
-                </div>
-              </aside>
-              <section class="pad__chat">
-                <header class="pad__chat-h">
-                  <span class="pad__fav">R</span>
-                  <div>
-                    <p class="pad__fname">Rook</p>
-                    <p class="pad__fstatus is-game">In-game · Overwatch®</p>
+                    <div>
+                      <p class="fw__self-name" id="taste-friends-me">Player</p>
+                      <p class="fw__self-sub">Online</p>
+                    </div>
                   </div>
-                </header>
-                <div class="pad__chat-log">
-                  <p class="pad__bubble them">queue up?</p>
-                  <p class="pad__bubble me">one sec — wrapping a match</p>
-                  <p class="pad__bubble them">bet</p>
-                </div>
-                <form class="pad__chat-compose" onsubmit="return false">
-                  <input type="text" placeholder="Message Rook" disabled />
-                  <button type="button" disabled>Send</button>
-                </form>
-              </section>
+                  <div class="fw__add">
+                    <input type="text" placeholder="Add by username" disabled />
+                    <button type="button" disabled aria-label="Send friend request">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+                    </button>
+                  </div>
+                  <div class="fw__list">
+                    <section class="fw__sec">
+                      <p class="fw__sec-h is-game">In-game (1)</p>
+                      <button type="button" class="fw__friend is-sel" data-friend data-handle="rook" data-tone="game" data-sub="Playing Overwatch®">
+                        <span class="fw__av" style="--ring:#5ba8ff">R</span>
+                        <span class="fw__who">
+                          <span class="fw__name">Rook</span>
+                          <span class="fw__sub">Playing Overwatch®</span>
+                        </span>
+                      </button>
+                    </section>
+                    <section class="fw__sec">
+                      <p class="fw__sec-h is-on">Online (1)</p>
+                      <button type="button" class="fw__friend" data-friend data-handle="mika" data-tone="on" data-sub="Online">
+                        <span class="fw__av" style="--ring:#84cc16">M</span>
+                        <span class="fw__who">
+                          <span class="fw__name">Mika</span>
+                          <span class="fw__sub">Online</span>
+                        </span>
+                      </button>
+                    </section>
+                    <section class="fw__sec">
+                      <p class="fw__sec-h is-off">Offline (1)</p>
+                      <button type="button" class="fw__friend" data-friend data-handle="dex" data-tone="off" data-sub="Offline">
+                        <span class="fw__av" style="--ring:#3f3f46">D</span>
+                        <span class="fw__who">
+                          <span class="fw__name">Dex</span>
+                          <span class="fw__sub">Offline</span>
+                        </span>
+                      </button>
+                    </section>
+                  </div>
+                </aside>
+
+                <section class="fw__chat" data-tone="game">
+                  <header class="fw__chat-h">
+                    <div class="fw__chat-who">
+                      <span class="fw__av" id="fw-chat-av" style="--ring:#5ba8ff">R</span>
+                      <div>
+                        <p class="fw__name" id="fw-chat-name">Rook</p>
+                        <p class="fw__sub" id="fw-chat-sub">@rook · Playing Overwatch®</p>
+                      </div>
+                    </div>
+                    <div class="fw__chat-actions">
+                      <button type="button" class="fw__tool" disabled aria-label="Block this person" title="Block this person">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+                      </button>
+                      <button type="button" class="fw__tool" disabled aria-label="Remove friend" title="Remove friend">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/></svg>
+                      </button>
+                      <button type="button" class="fw__tool" disabled aria-label="Close chat" title="Close chat">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                      </button>
+                    </div>
+                  </header>
+                  <div class="fw__e2e" role="status">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <p>Messages are end-to-end encrypted</p>
+                  </div>
+                  <div class="fw__thread">
+                    <p class="fw__bubble is-peer">queue up?</p>
+                    <p class="fw__bubble is-self">one sec — wrapping a match</p>
+                    <p class="fw__bubble is-peer">bet</p>
+                  </div>
+                  <div class="fw__compose">
+                    <button type="button" class="fw__tool fw__tool--box" disabled aria-label="Emoji">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+                    </button>
+                    <button type="button" class="fw__tool fw__tool--box" disabled aria-label="Send image">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5h6M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>
+                    </button>
+                    <input type="text" id="fw-chat-input" placeholder="Message Rook" disabled />
+                    <button type="button" class="fw__send" disabled aria-label="Send">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.63l-19 6.5a.5.5 0 0 0-.02.93l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></svg>
+                    </button>
+                  </div>
+                </section>
+              </div>
             </div>
           </div>
 
@@ -727,6 +837,6 @@
     <script src="/auth.js?v=12"></script>
     <script src="/account.js?v=11"></script>
     <script src="/site.js?v=6"></script>
-    <script src="/taste.js?v=5" defer></script>
+    <script src="/taste.js?v=6" defer></script>
   </body>
 </html>
