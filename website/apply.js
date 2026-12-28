@@ -122,6 +122,11 @@
     document.getElementById("account-btn")?.click();
   });
 
+  document.getElementById("apply-register")?.addEventListener("click", () => {
+    document.getElementById("account-btn")?.click();
+    document.querySelector('[data-auth-tab="register"]')?.click();
+  });
+
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     showError("");
