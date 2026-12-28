@@ -23,15 +23,30 @@
   });
 
   const friends = document.getElementById("pad-friends");
+  const friendsToggle = pad.querySelector("[data-friends-toggle]");
+  friendsToggle?.setAttribute("aria-controls", "pad-friends");
+  friendsToggle?.setAttribute("aria-expanded", "false");
   function setFriendsOpen(open) {
     if (!friends) return;
+    const wasOpen = !friends.hidden;
     friends.hidden = !open;
     pad.dataset.friends = open ? "open" : "closed";
+    friendsToggle?.setAttribute("aria-expanded", String(open));
+    if (open && !wasOpen) {
+      (friends.querySelector("[data-friend].is-sel") || friends.querySelector("[data-friends-close]"))?.focus();
+    } else if (!open && wasOpen && friends.contains(document.activeElement)) {
+      friendsToggle?.focus();
+    }
   }
-  pad.querySelector("[data-friends-toggle]")?.addEventListener("click", () => {
+  friendsToggle?.addEventListener("click", () => {
     setFriendsOpen(Boolean(friends?.hidden));
   });
   pad.querySelector("[data-friends-close]")?.addEventListener("click", () => setFriendsOpen(false));
+  friends?.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    e.stopPropagation();
+    setFriendsOpen(false);
+  });
 
   // Launcher shows the season link for all of December (UTC).
   const season = document.getElementById("pad-season");
@@ -133,7 +148,11 @@
     const root = document.documentElement.style;
     root.setProperty("--accent", t.accent);
     root.setProperty("--accent-ink", t.glow);
-    themeButtons.forEach((b) => b.setAttribute("aria-checked", String(b.dataset.theme === id)));
+    themeButtons.forEach((b) => {
+      const on = b.dataset.theme === id;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
   }
 
   function pickTheme(id) {
@@ -151,10 +170,11 @@
   themeButtons.forEach((btn) => {
     btn.addEventListener("click", () => pickTheme(btn.dataset.theme));
     btn.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
       e.preventDefault();
       const i = themeButtons.indexOf(btn);
-      const next = themeButtons[(i + (e.key === "ArrowRight" ? 1 : -1) + themeButtons.length) % themeButtons.length];
+      const next = themeButtons[(i + step + themeButtons.length) % themeButtons.length];
       next.focus();
       pickTheme(next.dataset.theme);
     });

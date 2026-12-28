@@ -69,7 +69,7 @@
           <span>Authenticator code</span>
           <input name="code" type="text" required minlength="4" maxlength="24" autocomplete="one-time-code" inputmode="numeric" />
         </label>
-        <p class="auth-error" id="twofa-error" hidden></p>
+        <p class="auth-error" id="twofa-error" role="alert" hidden></p>
         <button type="submit" class="cta cta-glow auth-submit">
           <span class="cta__label">Verify</span>
           <span class="cta__shine" aria-hidden="true"></span>
@@ -129,8 +129,9 @@
     return Boolean(accountMenu?.classList.contains("is-open"));
   }
 
-  function closeMenu() {
+  function closeMenu(restoreFocus = false) {
     if (!accountMenu) return;
+    if (restoreFocus && accountMenu.contains(document.activeElement)) accountBtn.focus();
     accountMenu.classList.remove("is-open");
     accountMenu.hidden = true;
     accountBtn.setAttribute("aria-expanded", "false");
@@ -148,7 +149,7 @@
     if (session) {
       accountBtn.dataset.signedIn = "1";
       accountBtn.setAttribute("aria-label", `Account: ${A.displayName(session.user)}`);
-      accountBtn.setAttribute("aria-haspopup", "menu");
+      accountBtn.removeAttribute("aria-haspopup");
       if (accountName) {
         accountName.hidden = false;
         accountName.textContent = A.displayName(session.user);
@@ -217,6 +218,7 @@
       const active = tab.getAttribute("data-auth-tab") === which;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.tabIndex = active ? 0 : -1;
     });
     if (titleEl) titleEl.textContent = isLogin ? "Sign in" : "Create account";
     if (loginForm) loginForm.hidden = !isLogin;
@@ -233,8 +235,54 @@
     if (twoFaEl) twoFaEl.hidden = panel !== "2fa";
   }
 
+  const FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex]';
+  const focusablesIn = (root, selector = FOCUSABLE) =>
+    [...root.querySelectorAll(selector)].filter(
+      (el) => el.getClientRects().length > 0 && !el.disabled && el.tabIndex >= 0,
+    );
+  let opener = null;
+
+  function setBackgroundInert(on) {
+    [...document.body.children].forEach((el) => {
+      if (el !== overlay && el.tagName !== "SCRIPT") el.inert = on;
+    });
+  }
+
+  const pwToggles = [];
+  document.querySelectorAll('.auth-field input[type="password"]').forEach((input, i) => {
+    const caption = input.closest("label")?.querySelector("span");
+    if (caption) {
+      caption.id ||= `auth-pw-label-${i}`;
+      input.setAttribute("aria-labelledby", caption.id);
+    }
+    const wrap = document.createElement("span");
+    wrap.className = "auth-pw";
+    input.replaceWith(wrap);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "auth-pw__toggle";
+    const set = (show) => {
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    };
+    set(false);
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      set(input.type === "password");
+      input.focus();
+    });
+    wrap.append(input, btn);
+    pwToggles.push(() => set(false));
+  });
+
   function openOverlay(panel) {
+    if (overlay.hidden) {
+      const active = document.activeElement;
+      opener = active instanceof HTMLElement && active !== document.body ? active : null;
+    }
     closeMenu();
+    pwToggles.forEach((hide) => hide());
     showOverlayPanel(panel);
     if (panel === "gate") setTab("login");
     if (panel === "password") {
@@ -257,16 +305,23 @@
     }
     overlay.hidden = false;
     document.body.classList.add("auth-open");
-    const first = overlay.querySelector(
-      'input:not([type="hidden"]):not([hidden]), button:not([hidden])',
-    );
-    first?.focus?.();
+    setBackgroundInert(true);
+    const first =
+      focusablesIn(overlay, 'input:not([type="hidden"])')[0] || focusablesIn(overlay)[0];
+    first?.focus();
   }
 
   function closeOverlay() {
     overlay.hidden = true;
     document.body.classList.remove("auth-open");
-    accountBtn.focus();
+    setBackgroundInert(false);
+    const prev = opener;
+    opener = null;
+    // Session listeners may hide the opener (e.g. the apply gate) right after close.
+    queueMicrotask(() => {
+      const target = prev && prev.isConnected && prev.getClientRects().length > 0 ? prev : accountBtn;
+      target.focus();
+    });
   }
 
   function signOut() {
@@ -337,7 +392,21 @@
   addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!overlay.hidden) closeOverlay();
-      else closeMenu();
+      else closeMenu(true);
+      return;
+    }
+    if (e.key === "Tab" && !overlay.hidden) {
+      const items = focusablesIn(overlay);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
   // Ignore clicks inside the chip/menu so open isn't instantly closed.
@@ -350,6 +419,15 @@
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       setTab(tab.getAttribute("data-auth-tab") || "login");
+    });
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const list = [...tabs];
+      const step = e.key === "ArrowRight" ? 1 : -1;
+      const next = list[(list.indexOf(tab) + step + list.length) % list.length];
+      setTab(next.getAttribute("data-auth-tab") || "login");
+      next.focus();
     });
   });
 

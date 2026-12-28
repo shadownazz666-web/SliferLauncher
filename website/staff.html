@@ -16,9 +16,10 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=21" />
+    <link rel="stylesheet" href="/styles.css?v=22" />
   </head>
   <body class="page-desk">
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="top glass-chip">
       <a class="top__mark top__mark--link" href="/">
@@ -33,7 +34,7 @@
         type="button"
         class="account-chip glass-chip"
         id="account-btn"
-        aria-haspopup="menu"
+        aria-haspopup="dialog"
         aria-expanded="false"
         aria-controls="account-menu"
         aria-label="Account"
@@ -54,36 +55,36 @@
         <span class="account-chip__name" id="account-name" hidden></span>
       </button>
 
-      <div class="account-menu glass-panel" id="account-menu" role="menu" hidden>
+      <div class="account-menu glass-panel" id="account-menu" hidden>
         <p class="account-menu__email" id="account-email" hidden></p>
         <p class="account-menu__role" id="account-role" hidden></p>
-        <a class="account-menu__item" role="menuitem" href="/profile.html">View profile</a>
-        <a class="account-menu__item" role="menuitem" href="/apply.html" id="menu-apply" hidden>
+        <a class="account-menu__item" href="/profile.html">View profile</a>
+        <a class="account-menu__item" href="/apply.html" id="menu-apply" hidden>
           Apply as developer
         </a>
-        <a class="account-menu__item" role="menuitem" href="/staff.html" id="menu-staff" hidden>
+        <a class="account-menu__item" href="/staff.html" id="menu-staff" hidden>
           Staff desk
         </a>
-        <a class="account-menu__item" role="menuitem" href="/dev" id="menu-dev" hidden>
+        <a class="account-menu__item" href="/dev" id="menu-dev" hidden>
           Dev portal
         </a>
         <a
           class="account-menu__item"
-          role="menuitem"
+         
           href="/api/launcher/website-download"
         >
           Download launcher
         </a>
-        <button type="button" class="account-menu__item" role="menuitem" data-account-action="password">
+        <button type="button" class="account-menu__item" data-account-action="password">
           Change password
         </button>
-        <button type="button" class="account-menu__item" role="menuitem" data-account-action="forgot">
+        <button type="button" class="account-menu__item" data-account-action="forgot">
           Forgot password
         </button>
         <button
           type="button"
           class="account-menu__item account-menu__item--danger"
-          role="menuitem"
+         
           data-account-action="signout"
         >
           Sign out
@@ -96,16 +97,16 @@
         <button type="button" class="auth-modal__close" id="auth-close" aria-label="Close">×</button>
         <div id="auth-gate">
           <div class="auth-tabs" role="tablist">
-            <button type="button" class="auth-tab is-active" role="tab" data-auth-tab="login" aria-selected="true">
+            <button type="button" class="auth-tab is-active" role="tab" id="auth-tab-login" aria-controls="auth-login" data-auth-tab="login" aria-selected="true">
               Sign in
             </button>
-            <button type="button" class="auth-tab" role="tab" data-auth-tab="register" aria-selected="false">
+            <button type="button" class="auth-tab" role="tab" id="auth-tab-register" aria-controls="auth-register" data-auth-tab="register" aria-selected="false">
               Register
             </button>
           </div>
           <h2 class="auth-modal__title chrome-type" id="auth-title">Welcome back</h2>
           <p class="auth-modal__hint glass-text">Same account as the launcher.</p>
-          <form class="auth-form" id="auth-login" autocomplete="on">
+          <form class="auth-form" id="auth-login" role="tabpanel" aria-labelledby="auth-tab-login" autocomplete="on">
             <label class="auth-field">
               <span>Email or username</span>
               <input name="identifier" type="text" required autocomplete="username" />
@@ -114,14 +115,14 @@
               <span>Password</span>
               <input name="password" type="password" required autocomplete="current-password" minlength="6" />
             </label>
-            <p class="auth-error" id="login-error" hidden></p>
+            <p class="auth-error" role="alert" id="login-error" hidden></p>
             <button type="submit" class="cta cta-glow auth-submit">
               <span class="cta__label">Sign in</span>
               <span class="cta__shine" aria-hidden="true"></span>
             </button>
             <button type="button" class="auth-text-link" data-open-forgot>Forgot password</button>
           </form>
-          <form class="auth-form" id="auth-register" hidden autocomplete="on">
+          <form class="auth-form" id="auth-register" role="tabpanel" aria-labelledby="auth-tab-register" hidden autocomplete="on">
             <label class="auth-field">
               <span>Username</span>
               <input name="username" type="text" required minlength="3" maxlength="24" autocomplete="username" />
@@ -134,7 +135,7 @@
               <span>Password</span>
               <input name="password" type="password" required autocomplete="new-password" minlength="6" />
             </label>
-            <p class="auth-error" id="register-error" hidden></p>
+            <p class="auth-error" role="alert" id="register-error" hidden></p>
             <button type="submit" class="cta cta-glow auth-submit">
               <span class="cta__label">Create account</span>
               <span class="cta__shine" aria-hidden="true"></span>
@@ -156,8 +157,8 @@
               <span>New password</span>
               <input name="newPassword" type="password" required autocomplete="new-password" minlength="6" />
             </label>
-            <p class="auth-error" id="password-error" hidden></p>
-            <p class="auth-ok" id="password-ok" hidden></p>
+            <p class="auth-error" role="alert" id="password-error" hidden></p>
+            <p class="auth-ok" role="status" id="password-ok" hidden></p>
             <button type="submit" class="cta cta-glow auth-submit">
               <span class="cta__label">Update password</span>
               <span class="cta__shine" aria-hidden="true"></span>
@@ -166,8 +167,8 @@
         </div>
         <div id="auth-forgot" hidden>
           <h2 class="auth-modal__title chrome-type">Forgot password</h2>
-          <p class="auth-error" id="forgot-error" hidden></p>
-          <p class="auth-ok" id="forgot-ok" hidden></p>
+          <p class="auth-error" role="alert" id="forgot-error" hidden></p>
+          <p class="auth-ok" role="status" id="forgot-ok" hidden></p>
           <form class="auth-form" id="auth-forgot-request" autocomplete="on">
             <label class="auth-field">
               <span>Email</span>
@@ -200,7 +201,7 @@
       </div>
     </div>
 
-    <main class="desk desk--console">
+    <main id="main" tabindex="-1" class="desk desk--console">
       <header class="desk-hero glass-panel">
         <div class="desk-hero__copy">
           <p class="glass-kicker glass-text">Operations</p>
@@ -347,8 +348,8 @@
                   </button>
                 </div>
                 <div class="role-grant__result" id="role-result" hidden></div>
-                <p class="auth-error" id="role-error" hidden></p>
-                <p class="auth-ok" id="role-ok" hidden></p>
+                <p class="auth-error" role="alert" id="role-error" hidden></p>
+                <p class="auth-ok" role="status" id="role-ok" hidden></p>
               </form>
               <div class="desk-tool-card glass-panel glass-panel--sm desk-tool-card--fill">
                 <h3 class="desk-tool-card__title">Staff roster</h3>
@@ -413,15 +414,15 @@
                   Nuke account
                 </button>
               </div>
-              <p class="auth-error" id="unlock-error" hidden></p>
-              <p class="auth-ok" id="unlock-ok" hidden></p>
+              <p class="auth-error" role="alert" id="unlock-error" hidden></p>
+              <p class="auth-ok" role="status" id="unlock-ok" hidden></p>
             </form>
           </section>
         </div>
       </div>
     </main>
     <script src="/auth.js?v=12"></script>
-    <script src="/account.js?v=11"></script>
+    <script src="/account.js?v=12"></script>
     <script src="/staff.js?v=5"></script>
   </body>
 </html>
