@@ -20,28 +20,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=19" />
+    <link rel="stylesheet" href="/styles.css?v=20" />
   </head>
   <body>
-    <div id="y2k-bg" aria-hidden="true">
-      <canvas class="chrome"></canvas>
-      <div class="vignette"></div>
-      <canvas class="stars"></canvas>
-      <div class="grain"></div>
-    </div>
-
-    <div class="scroll-progress" aria-hidden="true">
-      <div class="scroll-progress__bar"></div>
-    </div>
-
-    <header class="top glass-chip" data-reveal>
-      <span class="top__mark">SLIFER</span>
+    <header class="top glass-chip">
+      <a class="top__mark top__mark--link" href="/">
+        <img src="/assets/slifer-mark.png" alt="" width="28" height="28" />
+        Slifer
+      </a>
       <nav class="top__nav" aria-label="Page">
-        <a class="top__link glass-text" href="#testers">Testers</a>
-        <a class="top__link glass-text" href="#download">Download</a>
+        <a class="top__link" href="#testers">Testers</a>
+        <a class="top__link" href="/api/launcher/website-download">Download</a>
       </nav>
     </header>
 
@@ -230,94 +222,51 @@
 
     <main>
       <section class="hero" id="top">
-        <div class="hero__orb" data-parallax="0.18" aria-hidden="true">
-          <div class="chrome-orb">
-            <div class="chrome-orb__sheen"></div>
+        <div class="wrap">
+          <div class="hero__head">
+            <div class="hero__copy">
+              <h1 class="hero__title">Your library, your look</h1>
+              <p class="hero__pitch">
+                A Windows launcher that sits on top of the stores you already use, and lets you
+                dress it up.
+              </p>
+              <div class="hero__actions">
+                <a class="cta" id="download" href="/api/launcher/website-download">
+                  Download for Windows
+                </a>
+                <a class="text-link" href="#testers">Become a tester</a>
+              </div>
+              <p class="hero__aside">Free account required · doesn’t replace Steam</p>
+            </div>
+
+            <div class="themes">
+              <p class="themes__label" id="themes-label">Try a launcher theme</p>
+              <div class="themes__list" role="radiogroup" aria-labelledby="themes-label">
+                <button type="button" class="theme" role="radio" aria-checked="true" data-theme="slifer" style="--swatch: #e11d2e; --swatch-2: #e8c36a">
+                  <span class="theme__swatch" aria-hidden="true"></span>Liquid Glass
+                </button>
+                <button type="button" class="theme" role="radio" aria-checked="false" data-theme="obsidian" style="--swatch: #94a3b8; --swatch-2: #e2e8f0">
+                  <span class="theme__swatch" aria-hidden="true"></span>Obsidian
+                </button>
+                <button type="button" class="theme" role="radio" aria-checked="false" data-theme="void" style="--swatch: #8b5cf6; --swatch-2: #c4b5fd">
+                  <span class="theme__swatch" aria-hidden="true"></span>Void
+                </button>
+                <button type="button" class="theme" role="radio" aria-checked="false" data-theme="ember" style="--swatch: #ea580c; --swatch-2: #fbbf24">
+                  <span class="theme__swatch" aria-hidden="true"></span>Ember
+                </button>
+                <button type="button" class="theme" role="radio" aria-checked="false" data-theme="aurora" style="--swatch: #0d9488; --swatch-2: #67e8f9">
+                  <span class="theme__swatch" aria-hidden="true"></span>Aurora
+                </button>
+              </div>
+              <p class="themes__note">Liquid Glass is the default on install</p>
+            </div>
           </div>
-        </div>
 
-        <div class="hero__copy" data-reveal>
-          <p class="glass-kicker glass-text">✦ made by gamers · for gamers ✦</p>
-          <h1 class="hero__brand chrome-type">SLIFER</h1>
-          <p class="hero__pitch glass-text">
-            Your library. Your look. A Windows launcher that sits on top of the stores you already
-            use — and lets you dress it up.
-          </p>
-          <div class="hero__actions">
-            <a
-              class="cta cta-glow"
-              id="download"
-              href="/api/launcher/website-download"
-            >
-              <span class="cta__label">Download for Windows</span>
-              <span class="cta__shine" aria-hidden="true"></span>
-            </a>
-            <p class="hero__aside glass-text">
-              Free account required · doesn’t replace Steam
-            </p>
-          </div>
-          <a class="scroll-hint glass-text" href="#vibes" data-reveal>
-            <span>scroll</span>
-            <span class="scroll-hint__chevrons" aria-hidden="true">⌄⌄</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="band" id="vibes">
-        <div class="band__inner">
-          <article class="glass-panel" data-reveal data-parallax="0.08">
-            <h2 class="glass-heading chrome-type">One pad for nights in.</h2>
-            <p class="glass-text">
-              Scan Steam, Epic, GOG, Ubisoft, EA, Xbox, and more — launch from one shelf, then make
-              the shell feel like yours.
-            </p>
-          </article>
-
-          <div class="glass-row glass-row--4">
-            <article class="glass-panel glass-panel--sm" data-reveal data-parallax="0.1">
-              <h3 class="glass-heading chrome-type">Library</h3>
-              <p class="glass-text">
-                Multi-store scan, playtime, achievements, and a shelf that stays out of the way.
-              </p>
-            </article>
-            <article class="glass-panel glass-panel--sm" data-reveal data-parallax="0.12">
-              <h3 class="glass-heading chrome-type">Style it</h3>
-              <p class="glass-text">
-                Fonts, name effects, frames, and atmospheres — earned with Slifer Coins from play.
-              </p>
-            </article>
-            <article class="glass-panel glass-panel--sm" data-reveal data-parallax="0.14">
-              <h3 class="glass-heading chrome-type">Friends</h3>
-              <p class="glass-text">
-                Presence, chat, groups, and an in-game overlay so you don’t alt-tab forever.
-              </p>
-            </article>
-            <article class="glass-panel glass-panel--sm" data-reveal data-parallax="0.16">
-              <h3 class="glass-heading chrome-type">Free games</h3>
-              <p class="glass-text">
-                Epic, Steam, and GOG giveaways in one digest — a weekly reason to open Slifer.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="taste">
-        <div class="band__inner">
-          <header class="taste-intro" data-reveal>
-            <h2 class="glass-heading" id="taste-title">A taste of the pad.</h2>
-            <p class="glass-text">
-              Same chrome as today’s launcher — Library, Profile, Friends.
-              Click the header like you would in-app.
-            </p>
-          </header>
-
+          <div class="stage">
           <div
             class="pad"
             id="pad"
             data-view="library"
-            data-reveal
-            data-parallax="0.04"
             role="region"
             aria-label="Slifer launcher preview"
           >
@@ -692,70 +641,92 @@
             </div>
           </div>
 
-          <div class="taste-cta">
-            <a
-              class="cta cta-glow"
-              href="/api/launcher/website-download"
-            >
-              <span class="cta__label">Download for Windows</span>
-              <span class="cta__shine" aria-hidden="true"></span>
-            </a>
-            <a class="taste-link glass-text" href="#testers">Become a tester</a>
+          <p class="stage__note">Demo only — the real launcher has your library, coins, and overlay</p>
           </div>
-          <p class="glass-text taste-note">Demo only — the real pad has your library, coins, and overlay.</p>
         </div>
       </section>
 
-      <section class="band" id="season">
-        <div class="band__inner">
-          <article class="glass-panel" data-reveal data-parallax="0.08">
-            <h2 class="glass-heading chrome-type">Season Assault</h2>
-            <p class="glass-text">
-              Christmas Assault runs through December. Claimed looks stay yours year-round; season
-              gear locks when the window closes.
+      <section class="section" id="features">
+        <div class="wrap section__grid" data-reveal>
+          <div>
+            <h2 class="section__title">One shelf for every store</h2>
+            <p class="section__lede">
+              Scan Steam, Epic, GOG, Ubisoft, EA, Xbox, and more — launch from one shelf, then make
+              the shell feel like yours.
             </p>
-          </article>
+          </div>
+          <ul class="feature-list">
+            <li>
+              <h3>Library</h3>
+              <p>Multi-store scan, playtime, achievements, and a shelf that stays out of the way.</p>
+            </li>
+            <li>
+              <h3>Style it</h3>
+              <p>Fonts, name effects, frames, and atmospheres — earned with Slifer Coins from play.</p>
+            </li>
+            <li>
+              <h3>Friends</h3>
+              <p>Presence, chat, groups, and an in-game overlay so you don’t alt-tab forever.</p>
+            </li>
+            <li>
+              <h3>Free games</h3>
+              <p>Epic, Steam, and GOG giveaways in one digest — a weekly reason to open Slifer.</p>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section class="band band--end" id="testers">
-        <div class="band__inner glass-panel" data-reveal data-parallax="0.07">
-          <h2 class="glass-heading chrome-type">Looking for testers.</h2>
-          <p class="glass-text">
-            Slifer is built in public and still early. We want people who’ll actually install it,
-            break library scan / cosmetics / friends / seasons, and say what feels off.
-          </p>
-          <ol class="tester-steps glass-text">
-            <li>Download the Windows setup and create a free Slifer account.</li>
-            <li>Scan your library, try a theme or badge, launch a game, poke Friends.</li>
-            <li>
-              Drop feedback in the launcher’s <strong>Community</strong> topics — bugs, ideas, and
-              “this confused me” notes all count.
-            </li>
-          </ol>
-          <div class="tester-actions">
-            <a
-              class="cta cta-glow"
-              href="/api/launcher/website-download"
-            >
-              <span class="cta__label">Become a tester</span>
-              <span class="cta__shine" aria-hidden="true"></span>
-            </a>
-            <p class="glass-text tester-aside">No NDAs. Just honest takes.</p>
+      <section class="section" id="season">
+        <div class="wrap section__grid" data-reveal>
+          <h2 class="section__title">Season Assault</h2>
+          <div>
+            <p class="season-tag">Christmas Assault · through December</p>
+            <p class="season-copy">
+              Claimed looks stay yours year-round. Season gear locks when the window closes.
+            </p>
           </div>
         </div>
       </section>
 
+      <section class="section" id="testers">
+        <div class="wrap section__grid" data-reveal>
+          <div>
+            <h2 class="section__title">Looking for testers</h2>
+            <p class="section__lede">
+              Slifer is built in public and still early. We want people who’ll actually install it,
+              break library scan, cosmetics, friends, and seasons, and say what feels off.
+            </p>
+          </div>
+          <div>
+            <ol class="tester-steps">
+              <li><span>Download the Windows setup and create a free Slifer account.</span></li>
+              <li><span>Scan your library, try a theme or badge, launch a game, poke Friends.</span></li>
+              <li>
+                <span>
+                  Drop feedback in the launcher’s <strong>Community</strong> topics — bugs, ideas,
+                  and “this confused me” notes all count.
+                </span>
+              </li>
+            </ol>
+            <div class="tester-actions">
+              <a class="cta" href="/api/launcher/website-download">Become a tester</a>
+              <p class="tester-aside">No NDAs. Just honest takes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="foot glass-text">
-      <span>© <span id="year"></span> Slifer · made by gamers, for gamers · looking for testers</span>
+    <footer class="foot">
+      <div class="wrap foot__inner">
+        <span>© <span id="year"></span> Slifer</span>
+        <span>Made by gamers, for gamers</span>
+      </div>
     </footer>
 
-    <script src="/y2k-bg.js?v=5"></script>
     <script src="/auth.js?v=12"></script>
-    <script src="/account.js?v=10"></script>
-    <script src="/site.js?v=5"></script>
-    <script src="/taste.js?v=4" defer></script>
+    <script src="/account.js?v=11"></script>
+    <script src="/site.js?v=6"></script>
+    <script src="/taste.js?v=5" defer></script>
   </body>
 </html>

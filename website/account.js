@@ -1,4 +1,21 @@
 (() => {
+  // Site accent follows the launcher theme last picked in the homepage demo (taste.js).
+  const ACCENTS = {
+    obsidian: ["#94a3b8", "#cbd5e1"],
+    void: ["#8b5cf6", "#a78bfa"],
+    ember: ["#ea580c", "#fb923c"],
+    aurora: ["#0d9488", "#2dd4bf"],
+  };
+  try {
+    const picked = ACCENTS[localStorage.getItem("slifer-site-theme")];
+    if (picked) {
+      document.documentElement.style.setProperty("--accent", picked[0]);
+      document.documentElement.style.setProperty("--accent-ink", picked[1]);
+    }
+  } catch {}
+})();
+
+(() => {
   const A = window.SliferAuth;
   if (!A) return;
 
